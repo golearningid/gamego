@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Live | Juragan Copywriting</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<style>
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg, #2E1065 0%, #4C1D95 50%, #5B21B6 100%); min-height: 100vh; color: #1E1B4B; }
+  .glass-card { background: rgba(255,255,255,0.98); border: 1px solid #EDE9FE; box-shadow: 0 20px 40px -15px rgba(46,16,101,0.35); }
+  .btn-violet { background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%); transition: all .2s; }
+  .btn-violet:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(124,58,237,.5); }
+  .btn-violet:disabled { opacity: .5; cursor: not-allowed; }
+  input:focus, select:focus, button:focus-visible { outline: 3px solid #A78BFA; outline-offset: 2px; }
+
+  /* Race track */
+  .track { position: relative; }
+  .lane { position: absolute; left: 0; right: 0; transition: top .7s cubic-bezier(.2,.8,.2,1); }
+  .road {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 18px, rgba(255,255,255,.12) 18px 30px) center/100% 2px no-repeat,
+      #3B0764;
+  }
+  .stage-mark { position: absolute; top: 4px; bottom: 4px; width: 1px; background: rgba(196,181,253,.25); }
+  .finish { background: repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0/8px 8px; }
+  .car { position: absolute; top: 50%; transform: translate(-50%, -50%); transition: left .9s cubic-bezier(.2,.8,.2,1); }
+  .car.boost svg { filter: drop-shadow(0 0 8px #FBBF24); }
+  .idle { opacity: .45; }
+  @keyframes bob { 0%,100% { transform: translate(-50%,-50%); } 50% { transform: translate(-50%,-58%); } }
+  .car.moving { animation: bob .5s ease-in-out 2; }
+  .podium-step { transition: height .8s ease; }
+  @media (prefers-reduced-motion: reduce) { .lane, .car, .podium-step { transition: none; } .car.moving { animation: none; } }
+</style>
+</head>
+<body class="flex flex-col">
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-purple-100 px-4 py-3 shadow-md">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-900 to-violet-600 text-white flex items-center justify-center font-extrabold">IA</div>
+      <div>
+        <div class="font-extrabold text-purple-950 tracking-tight">Panel Admin Live</div>
+        <p class="text-[11px] text-slate-500 font-medium">Juragan Copywriting: UMKM Tycoon</p>
+      </div>
+    </div>
+    <div id="whoBox" class="hidden items-center gap-2">
+      <span id="whoEmail" class="hidden sm:inline text-xs font-bold text-slate-600"></span>
+      <button id="logoutBtn" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Keluar</button>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto w-full px-4 py-6 flex-grow">
+
+  <!-- LOGIN -->
+  <section id="loginView" class="glass-card rounded-3xl p-6 sm:p-10 max-w-md mx-auto mt-6">
+    <h1 class="text-2xl font-extrabold text-purple-950">Masuk sebagai Admin</h1>
+    <p class="text-sm text-slate-600 mt-1 mb-5">Pantau peserta yang sedang bermain secara langsung.</p>
+    <form id="loginForm" class="space-y-3">
+      <div>
+        <label for="email" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Email admin</label>
+        <input id="email" type="email" required autocomplete="username" class="w-full px-4 py-3 rounded-2xl border-2 border-purple-200 font-semibold text-base">
+      </div>
+      <div>
+        <label for="password" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Password</label>
+        <input id="password" type="password" required autocomplete="current-password" class="w-full px-4 py-3 rounded-2xl border-2 border-purple-200 font-semibold text-base">
+      </div>
+      <p id="loginError" class="hidden text-xs font-bold text-rose-600"></p>
+      <button id="loginBtn" type="submit" class="btn-violet w-full py-3.5 rounded-2xl text-white font-extrabold">MASUK</button>
+    </form>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashView" class="hidden space-y-5">
+
+    <!-- Session picker -->
+    <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-end gap-3">
+      <div class="flex-1">
+        <label for="sessionSelect" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Pilih sesi kelas</label>
+        <select id="sessionSelect" class="w-full p-3 rounded-xl border-2 border-purple-200 font-semibold text-base bg-white"></select>
+      </div>
+      <div class="flex-1">
+        <label for="newTitle" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Atau buat sesi baru</label>
+        <div class="flex gap-2">
+          <input id="newTitle" maxlength="80" placeholder="Contoh: Pelatihan UMKM Bandung, 30 Nov" class="flex-1 min-w-0 px-4 py-3 rounded-xl border-2 border-purple-200 font-semibold text-base">
+          <button id="createBtn" class="btn-violet px-4 rounded-xl text-white font-extrabold text-sm whitespace-nowrap">+ Sesi Baru</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="noSession" class="glass-card rounded-3xl p-8 text-center text-slate-600 hidden">
+      Belum ada sesi. Buat sesi baru untuk mendapatkan <strong>kode kelas</strong>.
+    </div>
+
+    <div id="sessionPanel" class="hidden space-y-5">
+      <!-- Hero: code + controls -->
+      <div class="rounded-3xl bg-purple-950 text-white p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center shadow-2xl">
+        <div class="lg:col-span-7">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="statusPill" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-400 text-purple-950">LOBBY</span>
+            <span id="sessionTitle" class="text-sm font-bold text-purple-200"></span>
+          </div>
+          <div class="text-xs font-bold text-purple-300 uppercase">Buka link ini lalu masukkan kode:</div>
+          <div class="flex flex-wrap items-center gap-2 mt-1">
+            <code id="joinLink" class="text-xs sm:text-sm bg-purple-900 px-3 py-2 rounded-xl break-all"></code>
+            <button id="copyLinkBtn" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Salin link</button>
+          </div>
+          <div class="mt-4 text-xs font-bold text-purple-300 uppercase">Kode Kelas</div>
+          <div id="bigCode" class="font-black tracking-[0.18em] text-amber-300 leading-none" style="font-size:clamp(44px,8vw,88px)">------</div>
+        </div>
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-2xl bg-purple-900/80"><div class="text-[11px] text-purple-300 font-bold uppercase">Peserta</div><div id="stTotal" class="text-2xl font-black">0</div></div>
+          <div class="p-3 rounded-2xl bg-purple-900/80"><div class="text-[11px] text-purple-300 font-bold uppercase">Sedang main</div><div id="stPlaying" class="text-2xl font-black text-emerald-300">0</div></div>
+          <div class="p-3 rounded-2xl bg-purple-900/80"><div class="text-[11px] text-purple-300 font-bold uppercase">Selesai</div><div id="stDone" class="text-2xl font-black text-amber-300">0</div></div>
+          <div class="p-3 rounded-2xl bg-purple-900/80"><div class="text-[11px] text-purple-300 font-bold uppercase">Omzet teratas</div><div id="stTop" class="text-base font-black whitespace-nowrap">Rp 0</div></div>
+          <button id="startBtn" class="btn-violet col-span-2 py-3.5 rounded-2xl font-extrabold text-sm">▶ MULAI BALAPAN</button>
+          <button id="endBtn" class="col-span-2 py-3 rounded-2xl bg-rose-500 hover:bg-rose-400 font-extrabold text-sm">■ TUTUP SESI & UMUMKAN JUARA</button>
+        </div>
+      </div>
+
+      <!-- Podium (shown when ended) -->
+      <div id="podiumBox" class="hidden glass-card rounded-3xl p-5 sm:p-7">
+        <h2 class="text-xl font-extrabold text-purple-950 text-center mb-5">🏆 Juara Kelas</h2>
+        <div id="podium" class="grid grid-cols-3 gap-3 items-end max-w-2xl mx-auto"></div>
+      </div>
+
+      <!-- Lobby chips -->
+      <div id="lobbyBox" class="glass-card rounded-3xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-extrabold text-purple-950">Ruang Tunggu</h2>
+          <span class="text-xs text-slate-500">Peserta muncul di sini begitu memasukkan kode</span>
+        </div>
+        <div id="lobbyChips" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Race -->
+      <div class="rounded-3xl bg-[#1E0A3C] text-white p-4 sm:p-6 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <h2 class="text-lg font-extrabold flex items-center gap-2">🏁 Balapan Live</h2>
+          <span class="text-[11px] text-purple-300">Mobil maju tiap jawaban benar • urutan jalur = peringkat omzet</span>
+        </div>
+        <div class="hidden sm:grid grid-cols-[2.25rem_9.5rem_1fr_6.5rem] gap-2 text-[10px] font-bold text-purple-400 uppercase mt-3 mb-1 px-1">
+          <span></span><span></span>
+          <div class="grid grid-cols-5 text-center"><span>Stage 1</span><span>Stage 2</span><span>Stage 3</span><span>Stage 4</span><span>Boss</span></div>
+          <span class="text-right">Omzet</span>
+        </div>
+        <div id="track" class="track mt-2"></div>
+        <p id="trackEmpty" class="text-sm text-purple-300 text-center py-8">Belum ada peserta. Bagikan kode kelas di atas.</p>
+      </div>
+
+      <!-- Leaderboard table -->
+      <div class="glass-card rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-lg font-extrabold text-purple-950">Peringkat Teratas → Terakhir</h2>
+          <button id="csvBtn" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">Unduh CSV</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-[11px] uppercase text-slate-500 border-b border-slate-200">
+                <th class="py-2 pr-2">#</th><th class="py-2 pr-2">Nama</th><th class="py-2 pr-2">Posisi</th>
+                <th class="py-2 pr-2 text-right">Omzet</th><th class="py-2 pr-2 text-right">Max Combo</th>
+                <th class="py-2 pr-2 text-right">Rating</th><th class="py-2 pr-2 text-right">Lencana</th><th class="py-2 pr-2">Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="rankBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-sm bg-emerald-600 opacity-0 pointer-events-none transition-opacity"></div>
+
+<script>
+{
+  const COLORS = ["#F59E0B","#10B981","#3B82F6","#EF4444","#EC4899","#14B8A6","#F97316","#84CC16","#06B6D4","#A855F7","#EAB308","#F43F5E"];
+  const STEPS = 16;
+  const laneH = () => (window.innerWidth < 640 ? 92 : 56);
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const rp = n => "Rp " + Math.round(Number(n) || 0).toLocaleString("id-ID");
+
+  let sb = null;
+  try { sb = window.supabase.createClient(JC_CONFIG.SUPABASE_URL, JC_CONFIG.SUPABASE_KEY); } catch (e) {}
+
+  const S = { sessions: [], current: null, players: new Map(), channel: null, lanes: new Map(), lastProgress: new Map() };
+
+  function toast(msg, ok = true) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-sm transition-opacity ${ok ? "bg-emerald-600" : "bg-rose-600"} opacity-100`;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.replace("opacity-100", "opacity-0"), 2600);
+  }
+
+  function colorFor(id) {
+    let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return COLORS[h % COLORS.length];
+  }
+  function carSVG(color) {
+    return `<svg width="46" height="26" viewBox="0 0 46 26" aria-hidden="true">
+      <path d="M4 16 Q5 9 12 8 L18 3 Q20 2 23 2 L31 2 Q34 2 36 5 L39 9 Q44 10 44 15 L44 18 Q44 20 42 20 L4 20 Q2 20 2 18 Z" fill="${color}"/>
+      <path d="M19 4.5 L23 4 L23 8.5 L15 8.5 Z M25 4 L31 4 Q33 4 34 6 L35.5 8.5 L25 8.5 Z" fill="#E0F2FE" opacity=".9"/>
+      <rect x="3" y="12" width="40" height="2" fill="#fff" opacity=".35"/>
+      <circle cx="12" cy="20" r="4.5" fill="#111"/><circle cx="12" cy="20" r="2" fill="#9CA3AF"/>
+      <circle cx="35" cy="20" r="4.5" fill="#111"/><circle cx="35" cy="20" r="2" fill="#9CA3AF"/>
+    </svg>`;
+  }
+
+  function ranked() {
+    return [...S.players.values()].sort((a, b) =>
+      (b.omzet - a.omzet) || (b.progress - a.progress) ||
+      String(a.finished_at || "9").localeCompare(String(b.finished_at || "9")));
+  }
+  function isIdle(p) {
+    return p.status === "playing" && Date.now() - new Date(p.updated_at).getTime() > 90000;
+  }
+  function posText(p) {
+    if (p.status === "done") return "Finis 🏁";
+    if (p.status === "lobby") return "Ruang tunggu";
+    const st = Math.min(5, Math.max(1, p.stage));
+    return st === 5 ? "Boss Battle" : `Stage ${st}`;
+  }
+
+  /* ---------- AUTH ---------- */
+  async function checkAdmin() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { showLogin(); return; }
+    const { data: ok, error } = await sb.rpc("jc_is_admin");
+    if (error || !ok) {
+      await sb.auth.signOut();
+      showLogin("Akun ini belum terdaftar sebagai admin. Tambahkan emailnya ke tabel jc_admins.");
+      return;
+    }
+    $("whoEmail").textContent = session.user.email;
+    $("whoBox").classList.replace("hidden", "flex");
+    $("loginView").classList.add("hidden");
+    $("dashView").classList.remove("hidden");
+    loadSessions();
+  }
+  function showLogin(err) {
+    $("loginView").classList.remove("hidden");
+    $("dashView").classList.add("hidden");
+    $("whoBox").classList.replace("flex", "hidden");
+    $("loginError").textContent = err || "";
+    $("loginError").classList.toggle("hidden", !err);
+  }
+  $("loginForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    if (!sb) return showLogin("config.js belum diisi.");
+    $("loginBtn").disabled = true;
+    const { error } = await sb.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value });
+    $("loginBtn").disabled = false;
+    if (error) return showLogin("Email atau password salah.");
+    checkAdmin();
+  });
+  $("logoutBtn").addEventListener("click", async () => {
+    if (S.channel) { sb.removeChannel(S.channel); S.channel = null; }
+    await sb.auth.signOut();
+    showLogin();
+  });
+
+  /* ---------- SESSIONS ---------- */
+  async function loadSessions(selectId) {
+    const { data, error } = await sb.from("jc_sessions").select("*").order("created_at", { ascending: false }).limit(50);
+    if (error) return toast("Gagal memuat sesi", false);
+    S.sessions = data || [];
+    const sel = $("sessionSelect");
+    sel.innerHTML = S.sessions.map(s => `<option value="${esc(s.id)}">${esc(s.code)} • ${esc(s.title)} (${s.status === "live" ? "berjalan" : s.status === "ended" ? "selesai" : "lobby"})</option>`).join("");
+    $("noSession").classList.toggle("hidden", S.sessions.length > 0);
+    if (!S.sessions.length) { $("sessionPanel").classList.add("hidden"); return; }
+    const id = selectId || (S.current && S.current.id) || S.sessions[0].id;
+    sel.value = id;
+    openSession(id);
+  }
+  $("sessionSelect").addEventListener("change", e => openSession(e.target.value));
+
+  $("createBtn").addEventListener("click", async () => {
+    const title = $("newTitle").value.trim() || "Kelas Copywriting UMKM";
+    $("createBtn").disabled = true;
+    for (let i = 0; i < 6; i++) {
+      const n = crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000;
+      const { data, error } = await sb.from("jc_sessions").insert({ code: String(n), title }).select().single();
+      if (!error) {
+        $("newTitle").value = "";
+        $("createBtn").disabled = false;
+        toast(`Sesi dibuat. Kode kelas: ${data.code}`);
+        return loadSessions(data.id);
+      }
+      if (error.code !== "23505") break;
+    }
+    $("createBtn").disabled = false;
+    toast("Gagal membuat sesi", false);
+  });
+
+  async function setStatus(status) {
+    if (!S.current) return;
+    const patch = { status };
+    if (status === "live" && !S.current.started_at) patch.started_at = new Date().toISOString();
+    const { data, error } = await sb.from("jc_sessions").update(patch).eq("id", S.current.id).select().single();
+    if (error) return toast("Gagal mengubah status", false);
+    S.current = data;
+    renderHero();
+    if (status === "live") toast("Balapan dimulai! Layar peserta otomatis masuk game.");
+    if (status === "ended") { renderPodium(); try { confetti({ particleCount: 180, spread: 100, origin: { y: .5 } }); } catch (e) {} }
+  }
+  $("startBtn").addEventListener("click", () => setStatus("live"));
+  $("endBtn").addEventListener("click", () => {
+    if (window.confirm("Tutup sesi? Peserta baru tidak bisa bergabung lagi.")) setStatus("ended");
+  });
+
+  async function openSession(id) {
+    S.current = S.sessions.find(s => s.id === id) || null;
+    if (!S.current) return;
+    if (S.channel) { sb.removeChannel(S.channel); S.channel = null; }
+    S.players = new Map(); S.lanes = new Map(); S.lastProgress = new Map();
+    $("track").innerHTML = "";
+    $("sessionPanel").classList.remove("hidden");
+    renderHero();
+    await refreshPlayers();
+    S.channel = sb.channel("jc-admin-" + id)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "jc_players", filter: "session_id=eq." + id }, p => { S.players.set(p.new.id, p.new); renderAll(); })
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "jc_players", filter: "session_id=eq." + id }, p => { S.players.set(p.new.id, p.new); renderAll(); })
+      .on("postgres_changes", { event: "DELETE", schema: "public", table: "jc_players" }, p => { if (p.old && S.players.delete(p.old.id)) renderAll(); })
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "jc_sessions", filter: "id=eq." + id }, p => { S.current = p.new; renderHero(); })
+      .subscribe();
+  }
+
+  async function refreshPlayers() {
+    if (!S.current) return;
+    const { data } = await sb.from("jc_players").select("*").eq("session_id", S.current.id);
+    S.players = new Map((data || []).map(p => [p.id, p]));
+    renderAll();
+  }
+
+  /* ---------- RENDER ---------- */
+  function renderHero() {
+    const s = S.current;
+    $("sessionTitle").textContent = s.title;
+    $("bigCode").textContent = s.code;
+    const link = new URL("index.html", location.href);
+    link.search = "?kode=" + s.code;
+    $("joinLink").textContent = link.href;
+    const pill = $("statusPill");
+    pill.textContent = s.status === "live" ? "SEDANG BERLANGSUNG" : s.status === "ended" ? "SESI DITUTUP" : "LOBBY • MENUNGGU";
+    pill.className = "px-3 py-1 rounded-full text-[11px] font-extrabold " + (s.status === "live" ? "bg-emerald-400 text-emerald-950 animate-pulse" : s.status === "ended" ? "bg-rose-400 text-rose-950" : "bg-amber-400 text-purple-950");
+    $("startBtn").disabled = s.status !== "lobby";
+    $("startBtn").textContent = s.status === "lobby" ? "▶ MULAI BALAPAN" : s.status === "live" ? "Balapan sedang berjalan" : "Sesi sudah selesai";
+    $("endBtn").classList.toggle("hidden", s.status === "ended");
+    $("lobbyBox").classList.toggle("hidden", s.status !== "lobby");
+    $("podiumBox").classList.toggle("hidden", s.status !== "ended");
+    if (s.status === "ended") renderPodium();
+  }
+
+  function renderAll() {
+    const list = ranked();
+    $("stTotal").textContent = list.length;
+    $("stPlaying").textContent = list.filter(p => p.status === "playing").length;
+    $("stDone").textContent = list.filter(p => p.status === "done").length;
+    $("stTop").textContent = rp(list[0] ? list[0].omzet : 0);
+
+    $("lobbyChips").innerHTML = list.map(p =>
+      `<span class="px-3 py-1.5 rounded-full text-sm font-bold text-white" style="background:${colorFor(p.id)}">${esc(p.name)}</span>`
+    ).join("") || `<span class="text-sm text-slate-500">Menunggu peserta memasukkan kode…</span>`;
+
+    renderTrack(list);
+    renderTable(list);
+    if (S.current && S.current.status === "ended") renderPodium();
+  }
+
+  function renderTrack(list) {
+    const track = $("track");
+    $("trackEmpty").classList.toggle("hidden", list.length > 0);
+    track.style.height = (list.length * laneH()) + "px";
+    const seen = new Set();
+    list.forEach((p, i) => {
+      seen.add(p.id);
+      let lane = S.lanes.get(p.id);
+      if (!lane) {
+        lane = document.createElement("div");
+        lane.className = "lane grid grid-cols-[2.25rem_minmax(0,1fr)_5.5rem] sm:grid-cols-[2.25rem_9.5rem_1fr_6.5rem] gap-2 items-center";
+        lane.style.top = (list.length * laneH()) + "px";
+        lane.innerHTML = `
+          <span class="rank w-8 h-8 rounded-full font-black text-sm flex items-center justify-center"></span>
+          <div class="min-w-0 sm:block">
+            <div class="nm text-sm font-extrabold truncate"></div>
+            <div class="ps text-[10px] text-purple-300 truncate"></div>
+          </div>
+          <div class="road relative h-11 rounded-xl overflow-hidden col-span-3 sm:col-span-1 row-start-2 sm:row-start-auto">
+            <span class="stage-mark" style="left:25%"></span><span class="stage-mark" style="left:50%"></span>
+            <span class="stage-mark" style="left:75%"></span><span class="stage-mark" style="left:93.75%"></span>
+            <span class="finish absolute right-0 top-0 bottom-0 w-2"></span>
+            <span class="car">${carSVG(colorFor(p.id))}</span>
+          </div>
+          <div class="om text-right text-sm font-black text-amber-300 whitespace-nowrap"></div>`;
+        track.appendChild(lane);
+        S.lanes.set(p.id, lane);
+        requestAnimationFrame(() => { lane.style.top = (i * laneH()) + "px"; });
+      }
+      lane.style.top = (i * laneH()) + "px";
+      const rk = lane.querySelector(".rank");
+      rk.textContent = i + 1;
+      rk.className = "rank w-8 h-8 rounded-full font-black text-sm flex items-center justify-center " +
+        (i === 0 ? "bg-amber-400 text-purple-950" : i === 1 ? "bg-slate-300 text-slate-900" : i === 2 ? "bg-orange-300 text-orange-950" : "bg-purple-800 text-purple-100");
+      lane.querySelector(".nm").textContent = p.name;
+      lane.querySelector(".ps").textContent = posText(p) + (isIdle(p) ? " • tidak aktif" : "") + ` • combo x${p.max_combo}`;
+      lane.querySelector(".om").textContent = rp(p.omzet);
+      lane.classList.toggle("idle", isIdle(p));
+      const car = lane.querySelector(".car");
+      const pct = Math.max(0, Math.min(STEPS, p.progress)) / STEPS;
+      car.style.left = `calc(${(pct * 100).toFixed(2)}% * 0.9 + 28px)`;
+      const prev = S.lastProgress.get(p.id);
+      if (prev !== undefined && prev !== p.progress) {
+        car.classList.remove("moving"); void car.offsetWidth; car.classList.add("moving");
+      }
+      car.classList.toggle("boost", (p.combo || 1) >= 3 && p.status === "playing");
+      S.lastProgress.set(p.id, p.progress);
+    });
+    for (const [id, el] of S.lanes) {
+      if (!seen.has(id)) { el.remove(); S.lanes.delete(id); }
+    }
+  }
+
+  function renderTable(list) {
+    $("rankBody").innerHTML = list.map((p, i) => `
+      <tr class="border-b border-slate-100 ${isIdle(p) ? "opacity-50" : ""}">
+        <td class="py-2.5 pr-2 font-black text-purple-900">${i + 1}</td>
+        <td class="py-2.5 pr-2 font-bold text-purple-950"><span class="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style="background:${colorFor(p.id)}"></span>${esc(p.name)}</td>
+        <td class="py-2.5 pr-2 text-slate-600 whitespace-nowrap">${esc(posText(p))} <span class="text-slate-400">(${Math.round(p.progress / STEPS * 100)}%)</span></td>
+        <td class="py-2.5 pr-2 text-right font-black text-emerald-700 whitespace-nowrap">${rp(p.omzet)}</td>
+        <td class="py-2.5 pr-2 text-right">x${Number(p.max_combo) || 1}</td>
+        <td class="py-2.5 pr-2 text-right">${Number(p.rep).toFixed(1)}</td>
+        <td class="py-2.5 pr-2 text-right">${Number(p.badges) || 0}/4</td>
+        <td class="py-2.5 pr-2 whitespace-nowrap">${p.status === "done" ? '<span class="text-amber-700 font-bold">Selesai</span>' : isIdle(p) ? '<span class="text-slate-400">Tidak aktif</span>' : p.status === "playing" ? '<span class="text-emerald-700 font-bold">Main</span>' : "Lobby"}</td>
+        <td class="py-2.5 text-right"><button data-del="${esc(p.id)}" class="text-xs text-rose-500 hover:underline" title="Keluarkan peserta">Hapus</button></td>
+      </tr>`).join("") || `<tr><td colspan="9" class="py-6 text-center text-slate-400">Belum ada peserta.</td></tr>`;
+  }
+  $("rankBody").addEventListener("click", async e => {
+    const id = e.target.getAttribute("data-del");
+    if (!id) return;
+    const p = S.players.get(id);
+    if (!window.confirm(`Keluarkan "${p ? p.name : "peserta"}" dari kelas?`)) return;
+    const { error } = await sb.from("jc_players").delete().eq("id", id);
+    if (error) return toast("Gagal menghapus", false);
+    S.players.delete(id); renderAll();
+  });
+
+  function renderPodium() {
+    const top = ranked().slice(0, 3);
+    const order = [1, 0, 2]; // perak, emas, perunggu
+    const heights = ["150px", "200px", "115px"];
+    const cls = ["bg-slate-300 text-slate-900", "bg-amber-400 text-purple-950", "bg-orange-300 text-orange-950"];
+    $("podium").innerHTML = order.map((idx, col) => {
+      const p = top[idx];
+      return `<div class="text-center min-w-0">
+        <div class="text-sm font-extrabold text-purple-950 truncate">${p ? esc(p.name) : "-"}</div>
+        <div class="text-xs font-bold text-emerald-700 mb-2 whitespace-nowrap">${p ? rp(p.omzet) : ""}</div>
+        <div class="podium-step rounded-t-2xl ${cls[col]} flex items-start justify-center pt-3 font-black text-3xl" style="height:${heights[col]}">${idx + 1}</div>
+      </div>`;
+    }).join("");
+  }
+
+  $("copyLinkBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("joinLink").textContent); toast("Link disalin"); }
+    catch (e) { toast("Salin manual link-nya ya", false); }
+  });
+
+  $("csvBtn").addEventListener("click", () => {
+    const rows = [["Peringkat", "Nama", "Posisi", "Progres %", "Omzet", "Max Combo", "Rating", "Lencana", "Status"]];
+    ranked().forEach((p, i) => rows.push([i + 1, p.name, posText(p), Math.round(p.progress / STEPS * 100), p.omzet, p.max_combo, p.rep, p.badges, p.status]));
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `peringkat-${S.current ? S.current.code : "kelas"}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  window.addEventListener("resize", () => { if (S.current) renderTrack(ranked()); });
+
+  // Safety net: re-sync every 20s and refresh "tidak aktif" labels
+  setInterval(() => { if (S.current && !document.hidden) refreshPlayers(); }, 20000);
+
+  window.addEventListener("load", () => {
+    try { lucide.createIcons(); } catch (e) {}
+    if (!sb) return showLogin("Koneksi Supabase belum diatur di config.js.");
+    checkAdmin();
+  });
+}
+</script>
+</body>
+</html>

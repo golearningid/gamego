@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juragan Copywriting: UMKM Tycoon | Insan Asia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Supabase (database live) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="config.js"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #2E1065 0%, #4C1D95 50%, #5B21B6 100%);
+            min-height: 100vh;
+            color: #1E1B4B;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism & Card Elevations */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(124, 58, 237, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid #EDE9FE;
+            box-shadow: 0 20px 40px -15px rgba(46, 16, 101, 0.35);
+        }
+
+        .soft-lavender-box {
+            background: #F5F3FF;
+            border: 1px solid #DDD6FE;
+        }
+
+        .btn-violet {
+            background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-violet:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.5);
+        }
+        .btn-violet:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .choice-card {
+            transition: all 0.18s ease;
+            border: 2px solid #E5E7EB;
+        }
+        .choice-card:hover {
+            border-color: #7C3AED;
+            background-color: #F5F3FF;
+            transform: translateY(-2px);
+        }
+
+        /* Floating +Rp Animation */
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-55px) scale(1.15); }
+        }
+        .floating-cash {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-weight: 800;
+            color: #10B981;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            animation: floatUp 1.1s ease-out forwards;
+        }
+
+        /* Shake animation on wrong answer */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+
+        /* Pulse Glow for Combo */
+        @keyframes pulseFire {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        .combo-badge {
+            animation: pulseFire 1.2s infinite;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between">
+
+    <!-- Synthesized Web Audio API Engine -->
+    <script>
+        class AudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+            playTone(freq, type, duration, vol = 0.15, delay = 0) {
+                if (this.muted) return;
+                this.init();
+                const now = this.ctx.currentTime + delay;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(vol, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration);
+            }
+            click() {
+                this.playTone(620, 'sine', 0.05, 0.1);
+            }
+            combo(streak) {
+                const base = 523.25 + Math.min(streak, 6) * 65;
+                this.playTone(base, 'triangle', 0.14, 0.18, 0);
+                this.playTone(base * 1.25, 'triangle', 0.22, 0.18, 0.07);
+            }
+            chaChing() {
+                this.playTone(987.77, 'sine', 0.12, 0.22, 0);
+                this.playTone(1318.51, 'triangle', 0.35, 0.25, 0.08);
+            }
+            buzzer() {
+                this.playTone(155, 'sawtooth', 0.25, 0.18, 0);
+                this.playTone(125, 'sawtooth', 0.28, 0.18, 0.08);
+            }
+            victory() {
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((n, i) => this.playTone(n, 'triangle', 0.32, 0.2, i * 0.1));
+            }
+        }
+        const sfx = new AudioEngine();
+    </script>
+
+    <!-- STICKY TOP HUD HEADER -->
+    <header class="glass-header sticky top-0 z-40 px-4 py-3 shadow-md">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-900 to-violet-600 text-white flex items-center justify-center font-extrabold text-base shadow-md">
+                    IA
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-extrabold text-sm sm:text-base text-purple-950 tracking-tight">INSAN ASIA</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">COPYWRITING MASTERY</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 font-medium">Juragan Copywriting: UMKM Tycoon</p>
+                </div>
+            </div>
+
+            <!-- Live Game Stats (Visible during gameplay) -->
+            <div id="hudStats" class="hidden flex-wrap items-center gap-2 sm:gap-4">
+                <!-- Omzet Counter -->
+                <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 flex items-center gap-2">
+                    <i data-lucide="coins" class="w-4 h-4 text-amber-600"></i>
+                    <div>
+                        <div class="text-[9px] font-bold text-amber-700 uppercase leading-none">Total Omzet UMKM</div>
+                        <div id="hudOmzet" class="text-xs sm:text-sm font-black text-amber-950">Rp 0</div>
+                    </div>
+                </div>
+
+                <!-- Combo Streak -->
+                <div id="hudComboBox" class="px-3 py-1.5 rounded-xl bg-purple-100 border border-purple-300 flex items-center gap-1.5">
+                    <span class="text-sm">🔥</span>
+                    <div>
+                        <div class="text-[9px] font-bold text-purple-700 uppercase leading-none">Combo</div>
+                        <div id="hudCombo" class="text-xs sm:text-sm font-black text-purple-950">x1</div>
+                    </div>
+                </div>
+
+                <!-- Live Class Rank -->
+                <div id="hudRankBox" class="hidden px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-300 items-center gap-1.5">
+                    <i data-lucide="flag" class="w-4 h-4 text-indigo-600"></i>
+                    <div>
+                        <div class="text-[9px] font-bold text-indigo-700 uppercase leading-none">Peringkat</div>
+                        <div id="hudRank" class="text-xs sm:text-sm font-black text-indigo-950">#-</div>
+                    </div>
+                </div>
+
+                <!-- Reputation Stars -->
+                <div class="hidden md:flex px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 items-center gap-1.5">
+                    <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-400"></i>
+                    <span id="hudRep" class="text-xs font-extrabold text-emerald-900">5.0</span>
+                </div>
+            </div>
+
+            <!-- Utility Controls -->
+            <div class="flex items-center gap-2">
+                <button onclick="openModal('cheatModal')" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold flex items-center gap-1.5 transition" title="Kamus Materi">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Catatan Materi</span>
+                </button>
+                <button onclick="openModal('leaderboardModal')" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold flex items-center gap-1.5 transition" title="Papan Skor">
+                    <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i>
+                    <span class="hidden sm:inline">Leaderboard</span>
+                </button>
+                <button onclick="toggleMute()" id="muteBtn" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition" title="Suara">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8 w-full flex-grow flex flex-col justify-center">
+
+        <!-- ==========================================
+             SCREEN 1: INTRO / AGENCY ONBOARDING
+        =========================================== -->
+        <section id="introScreen" class="glass-card rounded-3xl p-6 sm:p-10 text-center max-w-3xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold mb-4">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> SIMULATOR PELATIHAN COPYWRITING UMKM
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-purple-950 tracking-tight mb-3 leading-tight">
+                Selamat Datang di Agensi <span class="text-violet-600">Juragan Copywriting!</span>
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mb-6 leading-relaxed">
+                Banyak produk UMKM enak dan berkualitas, tapi sepi pembeli karena bahasanya <strong>terlalu egois</strong>. Tugasmu adalah membantu <strong>5 Klien UMKM</strong> mengubah naskah iklan mereka menjadi mesin pencetak omzet!
+            </p>
+
+            <!-- 5 Stages Preview Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-left mb-7">
+                <div class="p-3 rounded-2xl soft-lavender-box">
+                    <span class="text-[10px] font-extrabold text-violet-600">STAGE 1</span>
+                    <div class="text-xs font-bold text-purple-950 mt-0.5">Fitur vs Manfaat</div>
+                </div>
+                <div class="p-3 rounded-2xl soft-lavender-box">
+                    <span class="text-[10px] font-extrabold text-violet-600">STAGE 2</span>
+                    <div class="text-xs font-bold text-purple-950 mt-0.5">Susun Rumus 4P</div>
+                </div>
+                <div class="p-3 rounded-2xl soft-lavender-box">
+                    <span class="text-[10px] font-extrabold text-violet-600">STAGE 3</span>
+                    <div class="text-xs font-bold text-purple-950 mt-0.5">4 Langkah Pembeli</div>
+                </div>
+                <div class="p-3 rounded-2xl soft-lavender-box">
+                    <span class="text-[10px] font-extrabold text-violet-600">STAGE 4</span>
+                    <div class="text-xs font-bold text-purple-950 mt-0.5">Psikologi & Angka</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+                    <span class="text-[10px] font-extrabold text-amber-700">STAGE 5 (BOSS)</span>
+                    <div class="text-xs font-bold text-amber-950 mt-0.5">Live A/B Testing</div>
+                </div>
+            </div>
+
+            <!-- Join Class: Code + Name -->
+            <div class="max-w-md mx-auto mb-4 space-y-3">
+                <div>
+                    <label for="classCodeInput" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Kode Kelas (dari admin)</label>
+                    <input type="text" id="classCodeInput" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6 digit, contoh: 482913" class="w-full px-4 py-3 rounded-2xl border-2 border-purple-200 text-center font-black tracking-[0.3em] text-xl text-purple-950 focus:outline-none focus:border-violet-600">
+                </div>
+                <div>
+                    <label for="playerNameInput" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Nama Peserta / Nama Agensi Kamu</label>
+                    <input type="text" id="playerNameInput" maxlength="40" autocomplete="off" placeholder="Contoh: Budi - Kopi Senja / Kelompok 1" class="w-full px-4 py-3 rounded-2xl border-2 border-purple-200 text-center font-bold text-purple-950 text-base focus:outline-none focus:border-violet-600">
+                </div>
+                <p id="joinError" class="hidden text-xs font-bold text-rose-600"></p>
+            </div>
+
+            <button id="joinBtn" onclick="joinClass()" class="btn-violet px-8 py-4 rounded-2xl text-white font-extrabold text-base shadow-xl inline-flex items-center gap-2.5">
+                <span>GABUNG KELAS</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+            <div class="mt-4">
+                <button onclick="startSolo()" class="text-xs font-bold text-violet-600 hover:underline">Latihan sendiri tanpa kode kelas</button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SCREEN 1B: LOBBY (menunggu admin memulai)
+        =========================================== -->
+        <section id="lobbyScreen" class="hidden glass-card rounded-3xl p-6 sm:p-10 text-center max-w-3xl mx-auto">
+            <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">KAMU SUDAH MASUK KELAS</span>
+            <h2 id="lobbyTitle" class="text-2xl sm:text-3xl font-extrabold text-purple-950 mt-3">Kelas Copywriting UMKM</h2>
+            <p class="text-sm text-slate-600 mt-1">Halo <strong id="lobbyName" class="text-violet-700">Peserta</strong>! Tunggu sebentar, permainan dimulai saat admin menekan <strong>Mulai</strong>.</p>
+            <div class="flex items-center justify-center gap-2 mt-5 text-violet-700 font-bold text-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-violet-600 animate-ping"></span>
+                Menunggu admin memulai balapan…
+            </div>
+            <div class="mt-6 p-4 rounded-2xl soft-lavender-box text-left">
+                <div class="text-xs font-extrabold text-purple-900 uppercase mb-2">Peserta yang sudah bergabung (<span id="lobbyCount">0</span>)</div>
+                <div id="lobbyPlayers" class="flex flex-wrap gap-2"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SCREEN 2: GAMEPLAY ARENA
+        =========================================== -->
+        <section id="gameArena" class="hidden space-y-5">
+            
+            <!-- Stage Progress & Client Brief Banner -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
+                <!-- Top Progress Steps -->
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-1.5" id="stageDots">
+                        <!-- Injected via JS -->
+                    </div>
+                    <div id="timerBadge" class="hidden px-3 py-1 rounded-full bg-rose-100 text-rose-700 font-extrabold text-xs flex items-center gap-1.5">
+                        <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                        <span id="timerText">15d</span>
+                    </div>
+                </div>
+
+                <!-- Client Profile Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-purple-100">
+                    <div class="flex items-center gap-3.5">
+                        <div id="clientIconBox" class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="store" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span id="stageLabel" class="text-[11px] font-extrabold text-violet-600 uppercase tracking-wider">STAGE 1 OF 5</span>
+                            <h2 id="stageTitle" class="text-lg sm:text-xl font-extrabold text-purple-950">Fitur vs. Manfaat (USP Transformer)</h2>
+                            <p id="clientDesc" class="text-xs text-slate-600 mt-0.5">Klien: UMKM Keripik Singkong & Sambal Rumahan</p>
+                        </div>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-2xl soft-lavender-box text-xs shrink-0">
+                        <span class="text-slate-500 font-semibold block">Target Pembeli:</span>
+                        <span id="targetBuyerText" class="font-extrabold text-purple-900">Pecinta Camilan & Keluarga</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic Stage Workspace Container -->
+                <div id="stageWorkspace" class="pt-5">
+                    <!-- Stage Content Injected Dynamically via JS -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             SCREEN 3: FINAL DEBRIEF & CHEAT SHEET
+        =========================================== -->
+        <section id="finalScreen" class="hidden glass-card rounded-3xl p-6 sm:p-9 space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase">
+                    PELATIHAN INSAN ASIA SELESAI!
+                </span>
+                <h2 id="finalTitle" class="text-2xl sm:text-3xl font-black text-purple-950 mt-2">
+                    🏆 Sultan Copywriting UMKM!
+                </h2>
+                <p id="finalSubtitle" class="text-xs sm:text-sm text-slate-600 mt-1">
+                    Luar biasa! Kamu sukses membantu 5 UMKM melejitkan omzet dengan prinsip copywriting yang berempati pada pembeli.
+                </p>
+            </div>
+
+            <!-- Score Summary Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+                    <div class="text-[11px] font-bold text-amber-800 uppercase">Total Omzet Klien</div>
+                    <div id="endOmzet" class="text-base sm:text-xl font-black text-amber-950 mt-1">Rp 0</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 text-center">
+                    <div class="text-[11px] font-bold text-purple-800 uppercase">Max Combo</div>
+                    <div id="endCombo" class="text-base sm:text-xl font-black text-purple-950 mt-1">x1 🔥</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                    <div class="text-[11px] font-bold text-emerald-800 uppercase">Rating Agensi</div>
+                    <div id="endRating" class="text-base sm:text-xl font-black text-emerald-950 mt-1">5.0 ⭐</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-center">
+                    <div class="text-[11px] font-bold text-indigo-800 uppercase">Lencana Diraih</div>
+                    <div id="endBadgeCount" class="text-base sm:text-xl font-black text-indigo-950 mt-1">4 / 4</div>
+                </div>
+            </div>
+
+            <!-- Live Class Ranking (top to bottom) -->
+            <div id="classRankPanel" class="hidden p-4 sm:p-5 rounded-2xl bg-purple-950 text-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="text-sm font-extrabold flex items-center gap-2">
+                        <i data-lucide="trophy" class="w-5 h-5 text-amber-400"></i>
+                        Peringkat Kelas (Teratas → Terakhir)
+                    </h3>
+                    <span id="myRankText" class="px-3 py-1 rounded-full bg-amber-400 text-purple-950 text-xs font-black">Peringkat kamu: #-</span>
+                </div>
+                <p class="text-[11px] text-purple-300 mb-3">Diperbarui langsung saat peserta lain menyelesaikan permainan.</p>
+                <div id="classRankList" class="space-y-1.5 max-h-96 overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Unlocked Badges Showcase -->
+            <div class="p-4 rounded-2xl soft-lavender-box">
+                <h3 class="text-xs font-extrabold text-purple-900 uppercase tracking-wider mb-3">Lencana Prestasi Insan Asia Kamu:</h3>
+                <div id="endBadgesGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <!-- Insan Asia Module Cheat-Sheet Summary -->
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <h3 class="text-sm font-extrabold text-purple-950 flex items-center gap-2">
+                    <i data-lucide="graduation-cap" class="w-5 h-5 text-violet-600"></i>
+                    Ringkasan Ilmu Copywriting UMKM (Insan Asia)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700">
+                    <div class="p-3 bg-white rounded-xl border border-slate-200/80">
+                        <strong class="text-violet-700 block mb-1">1. Urutan 4 Langkah Pembaca (Jangan Terbalik!)</strong>
+                        Membaca (Stop scroll) → Berpikir (Paham tawaran) → Merasa (Bayangkan untungnya) → Bertindak (Beli/Chat).
+                    </div>
+                    <div class="p-3 bg-white rounded-xl border border-slate-200/80">
+                        <strong class="text-violet-700 block mb-1">2. Ubah Fitur Menjadi Manfaat (Anti-Egois)</strong>
+                        Jangan hanya sebut spesifikasi bahan/proses, jelaskan langsung apa untung & solusi praktisnya bagi pembeli.
+                    </div>
+                    <div class="p-3 bg-white rounded-xl border border-slate-200/80">
+                        <strong class="text-violet-700 block mb-1">3. Rumus 4P untuk WA / IG / FB</strong>
+                        <strong>P</strong>embukaan (Sapaan) → <strong>P</strong>ermasalahan → <strong>P</strong>enyelesaian (Produk) → <strong>P</strong>embuatan Keputusan (CTA).
+                    </div>
+                    <div class="p-3 bg-white rounded-xl border border-slate-200/80">
+                        <strong class="text-violet-700 block mb-1">4. Angka Spesifik & CTA FOMO</strong>
+                        Gunakan angka nyata (misal: Rp30.000/hari) + pemicu psikologis (Social Proof, Scarcity) + perintah aksi jelas.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                <button onclick="openModal('leaderboardModal')" class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-purple-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-md transition">
+                    <i data-lucide="trophy" class="w-4 h-4"></i>
+                    <span>Lihat Peringkat Kelas</span>
+                </button>
+                <button id="replayBtn" onclick="resetGame()" class="btn-violet px-8 py-3.5 rounded-2xl text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Main Lagi (Beat High Score!)</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL: CHEAT SHEET MATERI -->
+    <div id="cheatModal" class="fixed inset-0 bg-purple-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white max-w-xl w-full rounded-3xl p-6 shadow-2xl border border-purple-200 max-h-[85vh] flex flex-col">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-100">
+                <h3 class="text-base sm:text-lg font-extrabold text-purple-950 flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-5 h-5 text-violet-600"></i>
+                    Catatan Saku Insan Asia
+                </h3>
+                <button onclick="closeModal('cheatModal')" class="p-1 text-slate-400 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="overflow-y-auto py-4 space-y-3 text-xs sm:text-sm text-slate-700">
+                <div class="p-3.5 rounded-2xl soft-lavender-box">
+                    <div class="font-extrabold text-purple-900 mb-1">Prinsip Utama Copywriting</div>
+                    <p>"Makin egois, makin kurang menjual. Makin dekat ke pelanggan, makin menjual."</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+                    <div class="font-extrabold text-emerald-900 mb-1">Tabel Fitur → Manfaat</div>
+                    <ul class="list-disc pl-4 space-y-1 text-xs">
+                        <li><strong>Tanpa bahan pengawet</strong> → Aman untuk keluarga dan anak</li>
+                        <li><strong>Dikirim di hari yang sama</strong> → Tidak perlu menunggu lama</li>
+                        <li><strong>Bahan kulit asli</strong> → Awet dipakai bertahun-tahun</li>
+                    </ul>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+                    <div class="font-extrabold text-amber-900 mb-1">6 Jurus Psikologi Persuasi</div>
+                    <p class="text-xs leading-relaxed">
+                        <strong>Social Proof</strong> (Testimoni asli), <strong>Scarcity</strong> (Stok/waktu terbatas), <strong>Authority</strong> (Sertifikat/data), <strong>Reciprocity</strong> (Beri sampel/tips gratis dulu), <strong>Specificity</strong> (Angka spesifik), dan <strong>Storytelling</strong> (Kisah di balik produk).
+                    </p>
+                </div>
+            </div>
+            <button onclick="closeModal('cheatModal')" class="btn-violet w-full py-3 rounded-xl text-white font-bold text-xs">
+                Tutup Catatan
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: LEADERBOARD -->
+    <div id="leaderboardModal" class="fixed inset-0 bg-purple-950/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white max-w-md w-full rounded-3xl p-6 shadow-2xl border border-purple-200">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-100 mb-4">
+                <h3 class="text-base sm:text-lg font-extrabold text-purple-950 flex items-center gap-2">
+                    <i data-lucide="trophy" class="w-5 h-5 text-amber-500"></i>
+                    Top Juragan Copywriting
+                </h3>
+                <button onclick="closeModal('leaderboardModal')" class="p-1 text-slate-400 hover:text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="leaderboardList" class="space-y-2 max-h-72 overflow-y-auto mb-4">
+                <!-- Injected via JS -->
+            </div>
+            <button onclick="closeModal('leaderboardModal')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST FEEDBACK NOTIFICATION -->
+    <div id="feedbackToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none translate-y-6">
+        <span id="toastIcon">✅</span>
+        <span id="toastText">Mantap!</span>
+    </div>
+
+    <footer class="text-center text-purple-200/80 text-[11px] py-3 px-4">
+        © 2026 Insan Asia Academy • Modul Pelatihan Copywriting Praktis untuk UMKM Indonesia
+    </footer>
+
+    <!-- ==========================================
+         GAME LOGIC & CURRICULUM DATA
+    =========================================== -->
+    <script>
+        // Curriculum Data strictly aligned with Insan Asia Pitch Deck
+        const STAGE1_QUESTIONS = [
+            {
+                boring: "Keripik singkong ini digoreng dengan minyak nabati berkualitas.",
+                context: "Klien: UMKM Keripik Singkong Kriuk",
+                options: [
+                    { text: "Bikin nagih! Keripik singkong renyah yang bikin waktu santai sore makin seru.", isBenefit: true, tip: "Tepat! Mengubah proses produksi menjadi suasana & kenikmatan pembeli." },
+                    { text: "Menggunakan singkong pilihan yang dipotong dengan mesin ketebalan 2mm.", isBenefit: false, tip: "Ini masih fitur teknis pabrik! Pembeli lebih peduli rasa & momen santainya." },
+                    { text: "Produksi rumahan setiap hari dengan standar kebersihan tinggi.", isBenefit: false, tip: "Terlalu umum & egois. Fokuskan pada pengalaman ngemil pembeli." }
+                ]
+            },
+            {
+                boring: "Sambal botol kami dibuat tanpa bahan pengawet kimia.",
+                context: "Klien: UMKM Sambal Roa & Bawang",
+                options: [
+                    { text: "Komposisi cabai rawit merah 80% dan bawang merah segar pilihan.", isBenefit: false, tip: "Itu masih daftar bahan (fitur), belum menjelaskan manfaat bagi pembeli." },
+                    { text: "Aman dikonsumsi keluarga dan anak setiap hari tanpa rasa khawatir!", isBenefit: true, tip: "Sempurna! Sesuai tabel Insan Asia: Tanpa pengawet = Aman untuk keluarga." },
+                    { text: "Dikemas dalam botol plastik PET food grade ukuran 150 gram.", isBenefit: false, tip: "Pembeli tidak membeli botolnya, tapi rasa aman dan praktisnya." }
+                ]
+            },
+            {
+                boring: "Pesanan kue kering dikirim di hari yang sama setelah transfer.",
+                context: "Klien: UMKM Kue Kering & Hampers",
+                options: [
+                    { text: "Menggunakan jasa kurir instan rekanan toko kami.", isBenefit: false, tip: "Masih fokus pada cara kerja toko, bukan perasaan lega pembeli." },
+                    { text: "Tidak perlu menunggu lama—kue tiba segar pas banget buat jamuan tamu mendadak!", isBenefit: true, tip: "Mantap! Dikirim hari yang sama = Tidak perlu menunggu lama (Slide 3)." },
+                    { text: "Batas transfer pukul 14.00 WIB untuk pengiriman reguler.", isBenefit: false, tip: "Ini aturan toko, bukan manfaat yang membujuk orang membeli." }
+                ]
+            },
+            {
+                boring: "Dompet pria ini terbuat dari bahan kulit sapi asli 100%.",
+                context: "Klien: UMKM Kerajinan Kulit Garut",
+                options: [
+                    { text: "Awet dipakai bertahun-tahun tanpa mengelupas—hemat biaya ganti dompet!", isBenefit: true, tip: "Juara! Bahan kulit asli = Awet dipakai bertahun-tahun (Slide 3)." },
+                    { text: "Dijahit menggunakan benang nilon ukuran besar warna senada.", isBenefit: false, tip: "Terlalu teknis! Jelaskan daya tahan yang dirasakan pembeli." },
+                    { text: "Tersedia dalam warna hitam dan cokelat tua ukuran standar.", isBenefit: false, tip: "Informasi spesifikasi dasar, belum menjadi Unique Selling Point." }
+                ]
+            }
+        ];
+
+        const STAGE2_BLOCKS = [
+            { id: 'P1', label: '01. Pembukaan (Janji/Sapaan)', text: 'Halo Moms! Sering pusing nyiapin bekal anak yang praktis tapi sehat?' },
+            { id: 'P2', label: '02. Permasalahan (Masalah)', text: 'Pagi-pagi harus buru-buru, tapi anak susah banget kalau disuruh makan nasi.' },
+            { id: 'P3', label: '03. Penyelesaian (Solution)', text: 'Tenang, sedia Frozen Nugget Homemade tanpa MSG yang siap digoreng dalam 5 menit.' },
+            { id: 'P4', label: '04. Pembuatan Keputusan (CTA)', text: 'Yuk stok di rumah sekarang! Klik link WhatsApp untuk amankan slot hari ini.' }
+        ];
+
+        const STAGE3_STEPS = [
+            {
+                stepNum: '01',
+                stepName: 'Membaca',
+                desc: 'Teks harus cukup menarik supaya orang mau berhenti menggulir layar.',
+                correctId: 'read',
+                snippet: 'Headline: "Sepatu ringan untuk lari pagi."'
+            },
+            {
+                stepNum: '02',
+                stepName: 'Berpikir',
+                desc: 'Pembaca harus paham apa produk atau solusi yang kita tawarkan.',
+                correctId: 'think',
+                snippet: 'Penawaran: "Sol empuk khusus pelari pemula agar kaki tidak cepat pegal."'
+            },
+            {
+                stepNum: '03',
+                stepName: 'Merasa',
+                desc: 'Pembaca membayangkan untungnya bagi dirinya sendiri.',
+                correctId: 'feel',
+                snippet: 'Manfaat Emosi: "Lari terasa lebih enteng, badan pun lebih segar!"'
+            },
+            {
+                stepNum: '04',
+                stepName: 'Bertindak',
+                desc: 'Pembaca melakukan perintah yang kita minta (beli/chat).',
+                correctId: 'act',
+                snippet: 'CTA: "Pesan sekarang, gratis ongkir hari ini!"'
+            }
+        ];
+
+        const STAGE4_SCENARIOS = [
+            {
+                client: "UMKM Paket Katering Sehat Harian",
+                weakAd: 'Iklan Lama: "Paket katering diet sehat cuma Rp30 ribu doang per box."',
+                question: "Sesuai Slide 4 & 8, bagaimana cara mengubah angka umum di atas agar jauh lebih dipercaya dan memicu pembeli?",
+                options: [
+                    {
+                        technique: "Specificity (Angka Masuk Akal)",
+                        copy: '"Cukup Rp30.000 per hari untuk tubuh lebih bugar & berat badan turun ideal selama sebulan!"',
+                        correct: true,
+                        feedback: "Tepat sekali! Mengganti 'Cuma Rp30 ribu doang' menjadi manfaat konkret Rp30.000/hari selama sebulan membuat harga terasa sangat masuk akal."
+                    },
+                    {
+                        technique: "Klaim Umum",
+                        copy: '"Harga termurah se-Indonesia Raya dengan rasa paling enak!"',
+                        correct: false,
+                        feedback: "Klaim berlebihan tanpa angka spesifik justru membuat pembaca tidak percaya."
+                    },
+                    {
+                        technique: "Bahasa Egois",
+                        copy: '"Ayo beli katering kami karena kami sedang mengejar target penjualan bulan ini."',
+                        correct: false,
+                        feedback: "Ingat prinsip Insan Asia: Makin egois, makin kurang menjual!"
+                    }
+                ]
+            },
+            {
+                client: "UMKM Skincare Serum Wajah Lokal",
+                weakAd: 'Iklan Lama: "Serum pencerah wajah bagus banget, banyak yang cocok. Silakan diorder."',
+                question: "Pembeli ragu mencoba skincare baru karena takut tidak aman & menunda membeli. Kombinasi psikologi persuasi mana yang paling ampuh?",
+                options: [
+                    {
+                        technique: "Authority + Scarcity (FOMO)",
+                        copy: '"Sudah terdaftar resmi BPOM & dipakai 2.400+ wanita! Klaim diskon 30% sebelum pukul 23.59 (Sisa 5 botol)!"',
+                        correct: true,
+                        feedback: "Luar biasa! Authority (BPOM + 2.400+ pengguna) menghilangkan rasa takut, dan Scarcity (pukul 23.59 / sisa 5 botol) memicu FOMO!"
+                    },
+                    {
+                        technique: "Instruksi Pasif",
+                        copy: '"Kalau berminat silakan simpan nomor WA kami siapa tahu bulan depan butuh."',
+                        correct: false,
+                        feedback: "Menunda tindakan = kehilangan omzet. CTA harus mendorong keputusan sekarang!"
+                    },
+                    {
+                        technique: "Fitur Kimiawi",
+                        copy: '"Mengandung Niacinamide 5% dan Hyaluronic Acid dengan pH 5.5."',
+                        correct: false,
+                        feedback: "Terlalu teknis tanpa bukti keamanan (Authority) maupun dorongan urgensi."
+                    }
+                ]
+            },
+            {
+                client: "UMKM Kopi Robusta & Arabika Roastery",
+                weakAd: 'Iklan Lama: "Jual biji kopi sangrai segar. Cocok untuk seduh di rumah."',
+                question: "Bagaimana menerapkan jurus Storytelling & Reciprocity (Slide 8) agar pembeli merasa dekat dengan brand?",
+                options: [
+                    {
+                        technique: "Storytelling + Reciprocity",
+                        copy: '"Dipetik langsung dari kebun petani lereng gunung & disangrai tiap pagi. Gratis E-Book Panduan Seduh Kopi Ala Kafe di setiap pesanan!"',
+                        correct: true,
+                        feedback: "Mantap! Kisah asal kopi (Storytelling) membangun emosi, dan bonus panduan gratis (Reciprocity) membuat pembeli senang!"
+                    },
+                    {
+                        technique: "Hard Selling Kaku",
+                        copy: '"BELI SEKARANG JUGA! JANGAN BANYAK TANYA!"',
+                        correct: false,
+                        feedback: "Terlalu memaksa tanpa membangun hubungan emosional dengan pelanggan."
+                    },
+                    {
+                        technique: "Spesifikasi Mesin",
+                        copy: '"Disangrai menggunakan mesin kapasitas 15kg dengan suhu 210 derajat."',
+                        correct: false,
+                        feedback: "Pembeli awam tidak paham angka suhu mesin—ceritakan kisah & manfaatnya."
+                    }
+                ]
+            }
+        ];
+
+        // Game State
+        let state = {
+            playerName: "Juragan UMKM",
+            stage: 1,
+            omzet: 0,
+            combo: 1,
+            maxCombo: 1,
+            reputation: 5.0,
+            badges: new Set(),
+            // Stage specific sub-states
+            s1Index: 0,
+            s1Timer: null,
+            s1TimeLeft: 15,
+            s2SelectedOrder: [],
+            s3CurrentStep: 0,
+            s4Index: 0,
+            bossSelections: { audience: null, hook: null, benefit: null, cta: null }
+        };
+
+        const BADGES_INFO = {
+            ANTI_EGOIS: { title: "Anti-Egois Copywriter", desc: "Sukses mengubah Fitur menjadi Manfaat", icon: "heart-handshake" },
+            MASTER_4P: { title: "Master Rumus 4P", desc: "Menyusun struktur WA/IG 4P tanpa cela", icon: "layers" },
+            PSIKOLOG_PEMBELI: { title: "Ahli 4 Langkah Pembeli", desc: "Menguasai alur Membaca→Bertindak", icon: "brain" },
+            SULTAN_FOMO: { title: "Raja FOMO & Omzet", desc: "Memenangkan Live A/B Testing Campaign", icon: "crown" }
+        };
+
+        // Helpers
+        function formatRp(num) {
+            return "Rp " + Math.round(num).toLocaleString("id-ID");
+        }
+
+        function spawnFloatingCash(amount, x = window.innerWidth / 2, y = window.innerHeight / 2) {
+            const el = document.createElement("div");
+            el.className = "floating-cash text-lg sm:text-2xl";
+            el.innerText = `+${formatRp(amount)}`;
+            el.style.left = `${Math.min(window.innerWidth - 180, Math.max(20, x - 60))}px`;
+            el.style.top = `${Math.max(80, y - 30)}px`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1100);
+        }
+
+        function showToast(msg, isSuccess = true) {
+            const toast = document.getElementById("feedbackToast");
+            const icon = document.getElementById("toastIcon");
+            const text = document.getElementById("toastText");
+            toast.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-all duration-300 ${isSuccess ? 'bg-emerald-600' : 'bg-rose-600'}`;
+            icon.innerText = isSuccess ? "✅" : "⚠️";
+            text.innerText = msg;
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-6");
+            }, 2600);
+        }
+
+        function addScore(baseAmount, eventObj = null) {
+            const earned = baseAmount * state.combo;
+            state.omzet += earned;
+            state.combo += 1;
+            if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+            state.reputation = Math.min(5.0, +(state.reputation + 0.1).toFixed(1));
+            sfx.combo(state.combo);
+
+            const x = eventObj ? eventObj.clientX : window.innerWidth / 2;
+            const y = eventObj ? eventObj.clientY : window.innerHeight / 2;
+            spawnFloatingCash(earned, x, y);
+            updateHUD();
+        }
+
+        function penalizeMistake(elToShake = null) {
+            state.combo = 1;
+            state.reputation = Math.max(3.5, +(state.reputation - 0.2).toFixed(1));
+            sfx.buzzer();
+            if (elToShake) {
+                elToShake.classList.remove("animate-shake");
+                void elToShake.offsetWidth;
+                elToShake.classList.add("animate-shake");
+            }
+            updateHUD();
+        }
+
+        function updateHUD() {
+            document.getElementById("hudOmzet").innerText = formatRp(state.omzet);
+            document.getElementById("hudCombo").innerText = `x${state.combo}`;
+            document.getElementById("hudRep").innerText = state.reputation.toFixed(1);
+
+            const comboBox = document.getElementById("hudComboBox");
+            if (state.combo >= 3) {
+                comboBox.classList.add("combo-badge", "bg-amber-100", "border-amber-400");
+            } else {
+                comboBox.classList.remove("combo-badge", "bg-amber-100", "border-amber-400");
+            }
+
+            // Update Stage Dots
+            const dotsEl = document.getElementById("stageDots");
+            dotsEl.innerHTML = [1, 2, 3, 4, 5].map(num => {
+                if (num < state.stage) {
+                    return `<span class="w-7 h-2 rounded-full bg-emerald-500"></span>`;
+                } else if (num === state.stage) {
+                    return `<span class="w-10 h-2.5 rounded-full bg-violet-600"></span>`;
+                } else {
+                    return `<span class="w-7 h-2 rounded-full bg-purple-200"></span>`;
+                }
+            }).join("");
+            syncProgress();
+        }
+
+        /* =========================================================
+           LIVE CLASS (SUPABASE): gabung kelas, lobby, sinkron progres
+        ========================================================= */
+        const TOTAL_STEPS = 16; // 4 kartu + 4 blok + 4 langkah + 3 kasus + 1 boss
+        const net = {
+            sb: null, mode: "solo", code: null,
+            pid: null, token: null, sid: null, title: "",
+            sessionStatus: "lobby", players: new Map(),
+            channel: null, inFlight: false, dirty: false, lastSent: ""
+        };
+        try {
+            if (window.supabase && window.JC_CONFIG && JC_CONFIG.SUPABASE_URL && JC_CONFIG.SUPABASE_KEY) {
+                net.sb = window.supabase.createClient(JC_CONFIG.SUPABASE_URL, JC_CONFIG.SUPABASE_KEY);
+            }
+        } catch (e) { net.sb = null; }
+
+        function esc(v) {
+            return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
+        function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+        function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+        function showJoinError(msg) {
+            const el = document.getElementById("joinError");
+            el.textContent = msg;
+            el.classList.toggle("hidden", !msg);
+        }
+
+        function readName() {
+            const name = document.getElementById("playerNameInput").value.trim();
+            if (!name) {
+                showJoinError("Isi nama kamu dulu ya, supaya muncul di papan peringkat.");
+                document.getElementById("playerNameInput").focus();
+                return null;
+            }
+            return name.slice(0, 40);
+        }
+
+        function startSolo() {
+            const name = readName();
+            if (!name) return;
+            showJoinError("");
+            net.mode = "solo";
+            state.playerName = name;
+            startGame();
+        }
+
+        async function joinClass() {
+            const name = readName();
+            if (!name) return;
+            const code = document.getElementById("classCodeInput").value.replace(/\D/g, "");
+            if (code.length !== 6) {
+                showJoinError("Kode kelas harus 6 angka. Minta kodenya ke admin/fasilitator.");
+                document.getElementById("classCodeInput").focus();
+                return;
+            }
+            if (!net.sb) {
+                showJoinError("Koneksi database belum diatur (config.js). Kamu masih bisa latihan sendiri.");
+                return;
+            }
+            showJoinError("");
+            sfx.init();
+            const btn = document.getElementById("joinBtn");
+            btn.disabled = true;
+            btn.querySelector("span").textContent = "MENGHUBUNGKAN…";
+            try {
+                const saved = lsGet("jc_player_" + code);
+                let row = null;
+                if (saved && saved.name === name) {
+                    const { data: s } = await net.sb.from("jc_sessions").select("id,status,title").eq("id", saved.sid).maybeSingle();
+                    const { data: p } = await net.sb.from("jc_players").select("id").eq("id", saved.pid).maybeSingle();
+                    if (s && p && s.status !== "ended") {
+                        row = { player_id: saved.pid, token: saved.token, session_id: s.id, session_status: s.status, session_title: s.title };
+                    }
+                }
+                if (!row) {
+                    const { data, error } = await net.sb.rpc("jc_join", { p_code: code, p_name: name });
+                    if (error) throw error;
+                    row = Array.isArray(data) ? data[0] : data;
+                    if (!row) throw new Error("Gagal bergabung");
+                    lsSet("jc_player_" + code, { pid: row.player_id, token: row.token, sid: row.session_id, name });
+                }
+                net.mode = "class";
+                net.code = code;
+                net.pid = row.player_id;
+                net.token = row.token;
+                net.sid = row.session_id;
+                net.title = row.session_title || "Kelas Copywriting UMKM";
+                net.sessionStatus = row.session_status;
+                state.playerName = name;
+                await loadClassPlayers();
+                subscribeClass();
+                if (net.sessionStatus === "live") {
+                    startGame();
+                } else {
+                    showLobby();
+                }
+            } catch (err) {
+                const msg = (err && err.message) || "";
+                showJoinError(
+                    /tidak ditemukan/i.test(msg) ? "Kode kelas tidak ditemukan. Cek lagi angkanya." :
+                    /ditutup/i.test(msg) ? "Sesi kelas ini sudah ditutup admin." :
+                    /penuh/i.test(msg) ? "Kelas sudah penuh." :
+                    "Gagal terhubung. Cek internet kamu lalu coba lagi."
+                );
+            } finally {
+                btn.disabled = false;
+                btn.querySelector("span").textContent = "GABUNG KELAS";
+            }
+        }
+
+        async function loadClassPlayers() {
+            const { data } = await net.sb.from("jc_players")
+                .select("id,name,stage,progress,omzet,max_combo,badges,status,finished_at")
+                .eq("session_id", net.sid);
+            net.players = new Map((data || []).map(p => [p.id, p]));
+            renderClassViews();
+        }
+
+        function subscribeClass() {
+            if (net.channel) return;
+            net.channel = net.sb.channel("jc-play-" + net.sid)
+                .on("postgres_changes", { event: "*", schema: "public", table: "jc_players", filter: "session_id=eq." + net.sid }, payload => {
+                    if (payload.eventType === "DELETE") {
+                        if (payload.old && payload.old.id) net.players.delete(payload.old.id);
+                    } else if (payload.new && payload.new.id) {
+                        net.players.set(payload.new.id, payload.new);
+                    }
+                    renderClassViews();
+                })
+                .on("postgres_changes", { event: "UPDATE", schema: "public", table: "jc_sessions", filter: "id=eq." + net.sid }, payload => {
+                    const prev = net.sessionStatus;
+                    net.sessionStatus = payload.new.status;
+                    net.title = payload.new.title || net.title;
+                    if (prev !== "live" && net.sessionStatus === "live" && !document.getElementById("lobbyScreen").classList.contains("hidden")) {
+                        showToast("Admin memulai balapan! Ayo gas!", true);
+                        startGame();
+                    }
+                    if (net.sessionStatus === "ended" && !state.done) {
+                        showToast("Admin menutup sesi. Selesaikan stage kamu secepatnya!", false);
+                    }
+                })
+                .subscribe();
+        }
+
+        function rankedPlayers() {
+            return [...net.players.values()].sort((a, b) =>
+                (b.omzet - a.omzet) || (b.progress - a.progress) ||
+                String(a.finished_at || "9").localeCompare(String(b.finished_at || "9")));
+        }
+
+        function renderClassViews() {
+            const list = rankedPlayers();
+            // Lobby chips
+            const lobbyEl = document.getElementById("lobbyPlayers");
+            document.getElementById("lobbyCount").textContent = list.length;
+            lobbyEl.innerHTML = list.map(p => `
+                <span class="px-3 py-1.5 rounded-full text-xs font-bold ${p.id === net.pid ? 'bg-violet-600 text-white' : 'bg-white border border-purple-200 text-purple-900'}">${esc(p.name)}${p.id === net.pid ? ' (kamu)' : ''}</span>
+            `).join("") || `<span class="text-xs text-slate-500">Belum ada peserta lain.</span>`;
+
+            // HUD rank
+            const myIdx = list.findIndex(p => p.id === net.pid);
+            if (net.mode === "class") {
+                document.getElementById("hudRank").textContent = myIdx >= 0 ? `#${myIdx + 1}/${list.length}` : "#-";
+                document.getElementById("myRankText").textContent = myIdx >= 0 ? `Peringkat kamu: #${myIdx + 1} dari ${list.length}` : "Peringkat kamu: #-";
+            }
+
+            // Final ranking list
+            document.getElementById("classRankList").innerHTML = list.map((p, i) => {
+                const me = p.id === net.pid;
+                const medal = i === 0 ? "bg-amber-400 text-purple-950" : i === 1 ? "bg-slate-300 text-slate-900" : i === 2 ? "bg-orange-300 text-orange-950" : "bg-purple-800 text-purple-100";
+                const statusText = p.status === "done" ? "Selesai" : p.status === "playing" ? `Main • Stage ${Math.min(5, Math.max(1, p.stage))}` : "Di lobby";
+                return `
+                    <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl ${me ? 'bg-violet-600 ring-2 ring-amber-300' : 'bg-purple-900/70'}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-7 h-7 shrink-0 rounded-full ${medal} font-black text-xs flex items-center justify-center">${i + 1}</span>
+                            <div class="min-w-0">
+                                <div class="text-sm font-extrabold truncate">${esc(p.name)}${me ? ' (kamu)' : ''}</div>
+                                <div class="text-[11px] text-purple-200">${statusText} • ${Number(p.badges) || 0} lencana</div>
+                            </div>
+                        </div>
+                        <div class="text-sm font-black text-amber-300 whitespace-nowrap">${formatRp(Number(p.omzet) || 0)}</div>
+                    </div>`;
+            }).join("");
+        }
+
+        function showLobby() {
+            document.getElementById("introScreen").classList.add("hidden");
+            document.getElementById("lobbyScreen").classList.remove("hidden");
+            document.getElementById("lobbyTitle").textContent = net.title;
+            document.getElementById("lobbyName").textContent = state.playerName;
+            renderClassViews();
+        }
+
+        function currentSteps() {
+            if (state.done) return TOTAL_STEPS;
+            switch (state.stage) {
+                case 1: return Math.min(4, state.s1Index || 0);
+                case 2: return 4 + (state.s2SelectedOrder ? state.s2SelectedOrder.length : 0);
+                case 3: return 8 + (state.s3CurrentStep || 0);
+                case 4: return 12 + (state.s4Index || 0);
+                case 5: return 15 + (state.bossDone ? 1 : 0);
+                default: return 0;
+            }
+        }
+
+        async function syncProgress() {
+            if (net.mode !== "class" || !net.sb || !net.pid) return;
+            if (net.inFlight) { net.dirty = true; return; }
+            const payload = {
+                p_player: net.pid, p_token: net.token,
+                p_stage: state.done ? 6 : state.stage,
+                p_progress: currentSteps(),
+                p_omzet: Math.round(state.omzet),
+                p_combo: state.combo,
+                p_max_combo: state.maxCombo,
+                p_rep: state.reputation,
+                p_badges: state.badges.size,
+                p_status: state.done ? "done" : "playing"
+            };
+            const key = JSON.stringify(payload);
+            if (key === net.lastSent) return;
+            net.inFlight = true;
+            try {
+                const { error } = await net.sb.rpc("jc_update", payload);
+                if (!error) net.lastSent = key;
+            } catch (e) { /* koneksi putus sebentar: dicoba lagi pada perubahan berikutnya */ }
+            net.inFlight = false;
+            if (net.dirty) { net.dirty = false; syncProgress(); }
+        }
+
+        // Start Game
+        function startGame() {
+            sfx.victory();
+            document.getElementById("introScreen").classList.add("hidden");
+            document.getElementById("lobbyScreen").classList.add("hidden");
+            if (net.mode === "class") {
+                document.getElementById("hudRankBox").classList.remove("hidden");
+                document.getElementById("hudRankBox").classList.add("flex");
+            }
+            document.getElementById("gameArena").classList.remove("hidden");
+            document.getElementById("hudStats").classList.remove("hidden");
+            document.getElementById("hudStats").classList.add("flex");
+            loadStage(1);
+        }
+
+        function loadStage(stageNum) {
+            clearInterval(state.s1Timer);
+            document.getElementById("timerBadge").classList.add("hidden");
+            state.stage = stageNum;
+            updateHUD();
+
+            if (stageNum === 1) renderStage1();
+            else if (stageNum === 2) renderStage2();
+            else if (stageNum === 3) renderStage3();
+            else if (stageNum === 4) renderStage4();
+            else if (stageNum === 5) renderStage5();
+
+            lucide.createIcons();
+        }
+
+        /* =========================================================
+           STAGE 1: FITUR VS MANFAAT (15s SPEED CHALLENGE)
+        ========================================================= */
+        function renderStage1() {
+            document.getElementById("stageLabel").innerText = "STAGE 1 OF 5 • SPEED CHALLENGE";
+            document.getElementById("stageTitle").innerText = "Ubah Fitur Egois Menjadi Manfaat (USP)";
+            document.getElementById("clientDesc").innerText = "Pilih kalimat yang fokus pada keuntungan pembeli sebelum waktu habis!";
+            document.getElementById("targetBuyerText").innerText = "Pembeli Rumahan & Keluarga";
+            document.getElementById("timerBadge").classList.remove("hidden");
+
+            state.s1Index = 0;
+            renderStage1Card();
+        }
+
+        function renderStage1Card() {
+            clearInterval(state.s1Timer);
+            syncProgress();
+            if (state.s1Index >= STAGE1_QUESTIONS.length) {
+                state.badges.add("ANTI_EGOIS");
+                sfx.chaChing();
+                showToast("Stage 1 Selesai! Lencana 'Anti-Egois Copywriter' terbuka!", true);
+                setTimeout(() => loadStage(2), 1100);
+                return;
+            }
+
+            const q = STAGE1_QUESTIONS[state.s1Index];
+            state.s1TimeLeft = 15;
+            document.getElementById("timerText").innerText = `${state.s1TimeLeft}d`;
+
+            state.s1Timer = setInterval(() => {
+                state.s1TimeLeft--;
+                document.getElementById("timerText").innerText = `${state.s1TimeLeft}d`;
+                if (state.s1TimeLeft <= 0) {
+                    clearInterval(state.s1Timer);
+                    penalizeMistake();
+                    showToast("Waktu habis! Pembeli keburu scroll lewat!", false);
+                    state.s1Index++;
+                    setTimeout(renderStage1Card, 900);
+                }
+            }, 1000);
+
+            const ws = document.getElementById("stageWorkspace");
+            ws.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center text-xs font-bold text-slate-500">
+                        <span>${q.context}</span>
+                        <span>Kartu ${state.s1Index + 1} dari ${STAGE1_QUESTIONS.length}</span>
+                    </div>
+
+                    <!-- Boring Feature Box -->
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                        <span class="text-[10px] font-extrabold text-rose-700 uppercase tracking-wider block mb-1">❌ Teks Lama (Terlalu Fokus Fitur):</span>
+                        <p class="text-sm sm:text-base font-bold text-rose-950">"${q.boring}"</p>
+                    </div>
+
+                    <div class="text-xs font-extrabold text-purple-900 uppercase tracking-wider pt-1">
+                        Pilih Versi Manfaat (Benefit) Terbaik:
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-3" id="s1OptionsList">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="answerStage1(${idx}, event, this)" class="choice-card text-left p-4 rounded-2xl bg-white text-xs sm:text-sm font-semibold text-slate-800 flex items-center justify-between gap-3">
+                                <span>"${opt.text}"</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-violet-500 shrink-0"></i>
+                            </button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function answerStage1(idx, ev, btnEl) {
+            clearInterval(state.s1Timer);
+            const q = STAGE1_QUESTIONS[state.s1Index];
+            const chosen = q.options[idx];
+
+            if (chosen.isBenefit) {
+                const speedBonus = state.s1TimeLeft * 25000;
+                addScore(350000 + speedBonus, ev);
+                showToast(chosen.tip, true);
+                state.s1Index++;
+                setTimeout(renderStage1Card, 950);
+            } else {
+                penalizeMistake(btnEl);
+                btnEl.classList.add("border-rose-500", "bg-rose-50");
+                showToast(chosen.tip, false);
+                setTimeout(renderStage1Card, 1300);
+            }
+        }
+
+        /* =========================================================
+           STAGE 2: SUSUN RUMUS 4P (LIVE WA / IG MOCKUP)
+        ========================================================= */
+        function renderStage2() {
+            document.getElementById("stageLabel").innerText = "STAGE 2 OF 5 • RUMUS 4P BUILDER";
+            document.getElementById("stageTitle").innerText = "Susun Caption WhatsApp dengan Metode 4P";
+            document.getElementById("clientDesc").innerText = "Klien: UMKM Frozen Nugget Homemade (Tanpa MSG)";
+            document.getElementById("targetBuyerText").innerText = "Ibu Rumah Tangga (Moms / Bunda)";
+
+            state.s2SelectedOrder = [];
+            // Shuffle blocks for puzzle
+            const shuffled = [...STAGE2_BLOCKS].sort(() => Math.random() - 0.5);
+
+            const ws = document.getElementById("stageWorkspace");
+            ws.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Left: Scrambled Blocks -->
+                    <div class="lg:col-span-7 space-y-3">
+                        <div class="p-3 rounded-xl soft-lavender-box text-xs text-purple-900 font-semibold">
+                            💡 Urutan Rumus 4P: <strong>1. Pembukaan</strong> → <strong>2. Permasalahan</strong> → <strong>3. Penyelesaian</strong> → <strong>4. Pembuatan Keputusan (CTA)</strong>. Klik blok di bawah secara berurutan!
+                        </div>
+                        <div id="s2Pool" class="space-y-2.5">
+                            ${shuffled.map(b => `
+                                <button id="blk_${b.id}" onclick="pick4PBlock('${b.id}', event)" class="choice-card w-full text-left p-3.5 rounded-2xl bg-white text-xs sm:text-sm text-slate-800 font-medium shadow-sm">
+                                    "${b.text}"
+                                </button>
+                            `).join("")}
+                        </div>
+                        <button onclick="renderStage2()" class="text-xs font-bold text-violet-600 hover:underline inline-flex items-center gap-1 pt-1">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Ulangi Susunan
+                        </button>
+                    </div>
+
+                    <!-- Right: Live WhatsApp / IG Phone Mockup -->
+                    <div class="lg:col-span-5 bg-slate-900 rounded-3xl p-3.5 shadow-xl border-4 border-slate-800 text-white">
+                        <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-700">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-full bg-emerald-500 flex items-center justify-center font-bold text-xs">WA</div>
+                                <div>
+                                    <div class="text-xs font-bold">Status WhatsApp Bisnis</div>
+                                    <div class="text-[10px] text-emerald-400">Online • Pratinjau Langsung</div>
+                                </div>
+                            </div>
+                            <span id="s2StepCount" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-purple-300">0/4 Blok</span>
+                        </div>
+
+                        <!-- Message Bubble -->
+                        <div class="bg-[#075E54] rounded-2xl p-3.5 text-xs leading-relaxed space-y-2 min-h-[160px]" id="waPreviewBubble">
+                            <span class="text-emerald-200/70 italic">Klik blok kalimat di sebelah kiri sesuai urutan 4P untuk menyusun status jualan...</span>
+                        </div>
+
+                        <!-- Incoming Order Simulation -->
+                        <div id="waOrderAlert" class="hidden mt-3 p-2.5 rounded-xl bg-amber-400 text-purple-950 font-extrabold text-xs flex items-center gap-2 animate-bounce">
+                            <span>📲</span>
+                            <span>Chat Masuk: "Halo Kak, mau pesan 3 pack Nugget-nya ya!"</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function pick4PBlock(id, ev) {
+            const expectedId = STAGE2_BLOCKS[state.s2SelectedOrder.length].id;
+            const btn = document.getElementById(`blk_${id}`);
+
+            if (id === expectedId) {
+                state.s2SelectedOrder.push(STAGE2_BLOCKS.find(b => b.id === id));
+                btn.disabled = true;
+                btn.classList.add("opacity-40", "bg-emerald-50", "border-emerald-400");
+                addScore(400000, ev);
+                updateWAMockup();
+
+                if (state.s2SelectedOrder.length === 4) {
+                    state.badges.add("MASTER_4P");
+                    sfx.chaChing();
+                    document.getElementById("waOrderAlert").classList.remove("hidden");
+                    showToast("Rumus 4P Sempurna! Orderan WA langsung masuk!", true);
+                    setTimeout(() => loadStage(3), 1800);
+                }
+            } else {
+                penalizeMistake(btn);
+                showToast(`Urutan salah! Seharusnya bagian: ${STAGE2_BLOCKS[state.s2SelectedOrder.length].label}`, false);
+            }
+        }
+
+        function updateWAMockup() {
+            document.getElementById("s2StepCount").innerText = `${state.s2SelectedOrder.length}/4 Blok`;
+            const bubble = document.getElementById("waPreviewBubble");
+            bubble.innerHTML = state.s2SelectedOrder.map(item => `
+                <div>
+                    <span class="text-[9px] uppercase font-bold text-amber-300 block">${item.label}</span>
+                    <p class="text-white">${item.text}</p>
+                </div>
+            `).join("");
+        }
+
+        /* =========================================================
+           STAGE 3: 4 LANGKAH PSIKOLOGI PEMBELI (URUTAN TIDAK BOLEH TERBALIK)
+        ========================================================= */
+        function renderStage3() {
+            document.getElementById("stageLabel").innerText = "STAGE 3 OF 5 • PSIKOLOGI PEMBELI";
+            document.getElementById("stageTitle").innerText = "4 Langkah Pembeli Sebelum Membeli (Jangan Terbalik!)";
+            document.getElementById("clientDesc").innerText = "Klien: UMKM Sepatu Lari Lokal Ringan";
+            document.getElementById("targetBuyerText").innerText = "Pelari Pemula & Pekerja Aktif";
+
+            state.s3CurrentStep = 0;
+            renderStage3View();
+        }
+
+        function renderStage3View() {
+            syncProgress();
+            if (state.s3CurrentStep >= STAGE3_STEPS.length) {
+                state.badges.add("PSIKOLOG_PEMBELI");
+                sfx.chaChing();
+                showToast("Hebat! Kamu menguasai 4 Langkah Psikologi Pembeli!", true);
+                setTimeout(() => loadStage(4), 1200);
+                return;
+            }
+
+            const activeStep = STAGE3_STEPS[state.s3CurrentStep];
+            const shuffledSnippets = [...STAGE3_STEPS].sort(() => Math.random() - 0.5);
+
+            const ws = document.getElementById("stageWorkspace");
+            ws.innerHTML = `
+                <div class="space-y-5">
+                    <!-- 4 Sequential Boxes -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        ${STAGE3_STEPS.map((st, idx) => {
+                            const done = idx < state.s3CurrentStep;
+                            const current = idx === state.s3CurrentStep;
+                            return `
+                                <div class="p-3 rounded-2xl border-2 ${done ? 'bg-emerald-50 border-emerald-400' : current ? 'bg-purple-100 border-violet-600 shadow-md' : 'bg-slate-50 border-slate-200 opacity-60'}">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-xs font-black ${done ? 'text-emerald-700' : 'text-violet-700'}">STEP ${st.stepNum}</span>
+                                        ${done ? '<span class="text-xs">✅</span>' : ''}
+                                    </div>
+                                    <div class="text-sm font-extrabold text-purple-950">${st.stepName}</div>
+                                    <p class="text-[11px] text-slate-600 mt-1 leading-snug">${st.desc}</p>
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+
+                    <!-- Prompt for Current Step -->
+                    <div class="p-4 rounded-2xl soft-lavender-box">
+                        <div class="text-xs font-extrabold text-violet-700 uppercase mb-1">
+                            Pilih Potongan Iklan Sepatu Lari untuk Tahap "${activeStep.stepNum} ${activeStep.stepName}":
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+                            ${shuffledSnippets.map(item => `
+                                <button onclick="checkStage3('${item.correctId}', event, this)" class="choice-card text-left p-3.5 rounded-2xl bg-white text-xs sm:text-sm font-semibold text-slate-800">
+                                    ${item.snippet}
+                                </button>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkStage3(chosenId, ev, btnEl) {
+            const expected = STAGE3_STEPS[state.s3CurrentStep].correctId;
+            if (chosenId === expected) {
+                addScore(450000, ev);
+                showToast(`Cocok! Tahap ${STAGE3_STEPS[state.s3CurrentStep].stepName} terpenuhi!`, true);
+                state.s3CurrentStep++;
+                setTimeout(renderStage3View, 800);
+            } else {
+                penalizeMistake(btnEl);
+                showToast(`Kurang tepat! Cari kalimat yang membuat pembaca "${STAGE3_STEPS[state.s3CurrentStep].stepName}".`, false);
+            }
+        }
+
+        /* =========================================================
+           STAGE 4: JURUS PSIKOLOGI PERSUASI & ANGKA SPESIFIK
+        ========================================================= */
+        function renderStage4() {
+            document.getElementById("stageLabel").innerText = "STAGE 4 OF 5 • PSIKOLOGI PERSUASI";
+            document.getElementById("stageTitle").innerText = "Suntikkan Angka Spesifik & Pemicu Psikologis";
+            document.getElementById("clientDesc").innerText = "Perbaiki iklan UMKM yang sepi peminat dengan teknik persuasi Insan Asia.";
+            document.getElementById("targetBuyerText").innerText = "Konsumen Kritis & Pemburu Bukti";
+
+            state.s4Index = 0;
+            renderStage4Card();
+        }
+
+        function renderStage4Card() {
+            syncProgress();
+            if (state.s4Index >= STAGE4_SCENARIOS.length) {
+                sfx.chaChing();
+                showToast("Luar biasa! Kamu siap menghadapi Boss Battle terakhir!", true);
+                setTimeout(() => loadStage(5), 1100);
+                return;
+            }
+
+            const sc = STAGE4_SCENARIOS[state.s4Index];
+            const ws = document.getElementById("stageWorkspace");
+            ws.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center text-xs font-bold text-slate-500">
+                        <span>Klien: <strong class="text-purple-900">${sc.client}</strong></span>
+                        <span>Kasus ${state.s4Index + 1} dari ${STAGE4_SCENARIOS.length}</span>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                        <div class="text-xs font-bold text-amber-800 mb-1">${sc.weakAd}</div>
+                        <p class="text-sm font-extrabold text-purple-950">${sc.question}</p>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        ${sc.options.map((opt, i) => `
+                            <button onclick="answerStage4(${i}, event, this)" class="choice-card w-full text-left p-4 rounded-2xl bg-white space-y-1">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-800">
+                                    ${opt.technique}
+                                </span>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-800">${opt.copy}</p>
+                            </button>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function answerStage4(idx, ev, btnEl) {
+            const sc = STAGE4_SCENARIOS[state.s4Index];
+            const chosen = sc.options[idx];
+            if (chosen.correct) {
+                addScore(550000, ev);
+                showToast(chosen.feedback, true);
+                state.s4Index++;
+                setTimeout(renderStage4Card, 1200);
+            } else {
+                penalizeMistake(btnEl);
+                showToast(chosen.feedback, false);
+            }
+        }
+
+        /* =========================================================
+           STAGE 5: BOSS BATTLE - LIVE A/B TESTING SIMULATOR!
+        ========================================================= */
+        function renderStage5() {
+            document.getElementById("stageLabel").innerText = "STAGE 5 OF 5 • BOSS BATTLE";
+            document.getElementById("stageTitle").innerText = "Live A/B Testing Campaign Simulator!";
+            document.getElementById("clientDesc").innerText = "Klien: Kedai Kopi Susu Literan & Roti Bakar UMKM";
+            document.getElementById("targetBuyerText").innerText = "Pekerja Kantoran & Mahasiswa";
+
+            state.bossSelections = { audience: 'office', hook: 0, benefit: 0, cta: 0 };
+
+            const ws = document.getElementById("stageWorkspace");
+            ws.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left: Ad Campaign Configurator -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="p-3 rounded-xl soft-lavender-box text-xs text-purple-900">
+                            🎯 <strong>Misi Final:</strong> Racik 1 iklan lengkap (Slide 7: <em>Headline + Manfaat + Bukti + Ajakan</em>) lalu jalankan simulasi iklan berbayar untuk melihat lonjakan CTR & Omzet!
+                        </div>
+
+                        <!-- 1. Headline / Hook -->
+                        <div>
+                            <label class="block text-xs font-extrabold text-purple-950 mb-1.5">1. Pilih Headline (Stop Scrolling):</label>
+                            <select id="bossHook" onchange="updateBossPreview()" class="w-full p-3 rounded-xl border-2 border-purple-200 text-xs sm:text-sm font-semibold text-slate-800 bg-white focus:border-violet-600 focus:outline-none">
+                                <option value="low">"Jual Kopi Susu Botol 1 Liter Murah Meriah"</option>
+                                <option value="high">"Ngantuk Berat Pas Deadline? Kopi Susu Gula Aren Ini Bikin Fokus Tanpa Bikin Lambung Perih!"</option>
+                                <option value="mid">"Promo Kopi Susu Literan Baru dari Kedai Kami"</option>
+                            </select>
+                        </div>
+
+                        <!-- 2. Manfaat & Angka Spesifik -->
+                        <div>
+                            <label class="block text-xs font-extrabold text-purple-950 mb-1.5">2. Pilih Manfaat & Bukti Spesifik:</label>
+                            <select id="bossBenefit" onchange="updateBossPreview()" class="w-full p-3 rounded-xl border-2 border-purple-200 text-xs sm:text-sm font-semibold text-slate-800 bg-white focus:border-violet-600 focus:outline-none">
+                                <option value="mid">"Menggunakan biji kopi pilihan dan susu segar UHT."</option>
+                                <option value="high">"Cukup Rp7.500/gelas (1 Liter untuk 10x minum) + Terjual 3.200+ botol dengan rating 4.9!"</option>
+                                <option value="low">"Rasanya enak banget pokoknya dijamin suka."</option>
+                            </select>
+                        </div>
+
+                        <!-- 3. Call To Action + FOMO -->
+                        <div>
+                            <label class="block text-xs font-extrabold text-purple-950 mb-1.5">3. Pilih Call To Action (CTA):</label>
+                            <select id="bossCTA" onchange="updateBossPreview()" class="w-full p-3 rounded-xl border-2 border-purple-200 text-xs sm:text-sm font-semibold text-slate-800 bg-white focus:border-violet-600 focus:outline-none">
+                                <option value="low">"Silakan hubungi kami kalau mau pesan."</option>
+                                <option value="mid">"Cek Instagram kami untuk info lebih lanjut."</option>
+                                <option value="high">"Klik link WA di bawah & klaim GRATIS ONGKIR khusus 20 pemesan sebelum jam 15.00 hari ini!"</option>
+                            </select>
+                        </div>
+
+                        <!-- Live Ad Preview -->
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 italic" id="bossLiveText">
+                            <!-- Updated via JS -->
+                        </div>
+
+                        <button id="runAdsBtn" onclick="runLiveAdsSimulation()" class="btn-violet w-full py-4 rounded-2xl text-white font-extrabold text-sm shadow-xl flex items-center justify-center gap-2">
+                            <i data-lucide="rocket" class="w-5 h-5"></i>
+                            <span>JALANKAN LIVE ADS CAMPAIGN!</span>
+                        </button>
+                    </div>
+
+                    <!-- Right: Real-Time Animated Ads Analytics -->
+                    <div class="lg:col-span-5 p-5 rounded-3xl bg-purple-950 text-white flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-purple-800 pb-3 mb-4">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-purple-300">Live Ads Monitor</span>
+                                <span id="adsStatusBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-800 text-purple-200">SIAP TAYANG</span>
+                            </div>
+
+                            <!-- Animated Bar Chart -->
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1">
+                                        <span class="text-purple-200">Click-Through Rate (CTR)</span>
+                                        <span id="simCTR" class="text-amber-400">0.0%</span>
+                                    </div>
+                                    <div class="w-full bg-purple-900 h-3 rounded-full overflow-hidden">
+                                        <div id="barCTR" class="bg-amber-400 h-full w-0 transition-all duration-300"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1">
+                                        <span class="text-purple-200">Chat WhatsApp Masuk</span>
+                                        <span id="simChats" class="text-emerald-400">0 Chat</span>
+                                    </div>
+                                    <div class="w-full bg-purple-900 h-3 rounded-full overflow-hidden">
+                                        <div id="barChats" class="bg-emerald-400 h-full w-0 transition-all duration-300"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1">
+                                        <span class="text-purple-200">Omzet Penjualan Klien</span>
+                                        <span id="simSales" class="text-white font-black">Rp 0</span>
+                                    </div>
+                                    <div class="w-full bg-purple-900 h-3 rounded-full overflow-hidden">
+                                        <div id="barSales" class="bg-violet-400 h-full w-0 transition-all duration-300"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="bossResultNote" class="p-3 rounded-xl bg-purple-900/80 border border-purple-700 text-xs text-purple-200">
+                            Pilih kombinasi copywriting terbaik di sebelah kiri lalu tekan <strong>Jalankan Live Ads Campaign</strong>!
+                        </div>
+                    </div>
+                </div>
+            `;
+            updateBossPreview();
+            lucide.createIcons();
+        }
+
+        function updateBossPreview() {
+            const h = document.getElementById("bossHook");
+            const b = document.getElementById("bossBenefit");
+            const c = document.getElementById("bossCTA");
+            const hText = h.options[h.selectedIndex].text.replace(/^"|"$/g, '');
+            const bText = b.options[b.selectedIndex].text.replace(/^"|"$/g, '');
+            const cText = c.options[c.selectedIndex].text.replace(/^"|"$/g, '');
+            document.getElementById("bossLiveText").innerText = `"${hText} ${bText} ${cText}"`;
+        }
+
+        function runLiveAdsSimulation() {
+            const hVal = document.getElementById("bossHook").value;
+            const bVal = document.getElementById("bossBenefit").value;
+            const cVal = document.getElementById("bossCTA").value;
+
+            const scoreMap = { low: 1, mid: 2, high: 3 };
+            const totalPower = scoreMap[hVal] + scoreMap[bVal] + scoreMap[cVal]; // 3 to 9
+
+            const btn = document.getElementById("runAdsBtn");
+            btn.disabled = true;
+            btn.innerHTML = `<span>MENGHITUNG PERFORMA IKLAN...</span>`;
+            document.getElementById("adsStatusBadge").innerText = "LIVE RUNNING...";
+            document.getElementById("adsStatusBadge").className = "px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white animate-pulse";
+
+            const targetCTR = totalPower === 9 ? 6.8 : totalPower >= 7 ? 4.2 : 1.4;
+            const targetChats = totalPower === 9 ? 145 : totalPower >= 7 ? 78 : 19;
+            const targetSales = totalPower * 650000;
+
+            let step = 0;
+            const interval = setInterval(() => {
+                step++;
+                const progress = step / 10;
+                sfx.click();
+
+                document.getElementById("simCTR").innerText = `${(targetCTR * progress).toFixed(1)}%`;
+                document.getElementById("barCTR").style.width = `${Math.min(100, (targetCTR * progress) * 13)}%`;
+
+                document.getElementById("simChats").innerText = `${Math.round(targetChats * progress)} Chat`;
+                document.getElementById("barChats").style.width = `${Math.min(100, (targetChats * progress) * 0.65)}%`;
+
+                document.getElementById("simSales").innerText = formatRp(targetSales * progress);
+                document.getElementById("barSales").style.width = `${Math.min(100, progress * (totalPower / 9) * 100)}%`;
+
+                if (step >= 10) {
+                    clearInterval(interval);
+                    state.omzet += targetSales;
+                    state.bossDone = true;
+                    if (totalPower >= 8) {
+                        state.badges.add("SULTAN_FOMO");
+                    }
+                    updateHUD();
+                    sfx.victory();
+                    spawnFloatingCash(targetSales);
+
+                    document.getElementById("adsStatusBadge").innerText = "SELESAI";
+                    document.getElementById("bossResultNote").innerHTML = totalPower === 9
+                        ? `🔥 <strong>KOMBINASI SEMPURNA!</strong> Headline menyentuh masalah, angka spesifik Rp7.500/gelas meyakinkan, dan CTA FOMO membanjiri WA klien!`
+                        : `💡 Kampanye selesai! Coba gabungkan seluruh opsi terbaik (Hook masalah + Angka spesifik + CTA FOMO) untuk omzet maksimal!`;
+
+                    btn.disabled = false;
+                    btn.innerHTML = `<span>LIHAT HASIL AKHIR & SERTIFIKAT</span>`;
+                    btn.onclick = finishGame;
+                }
+            }, 180);
+        }
+
+        /* =========================================================
+           FINAL SCREEN & LEADERBOARD
+        ========================================================= */
+        function finishGame() {
+            state.done = true;
+            syncProgress();
+            sfx.victory();
+            const inClass = net.mode === "class";
+            document.getElementById("classRankPanel").classList.toggle("hidden", !inClass);
+            document.getElementById("replayBtn").classList.toggle("hidden", inClass);
+            if (inClass) renderClassViews();
+            confetti({ particleCount: 140, spread: 85, origin: { y: 0.6 } });
+
+            document.getElementById("gameArena").classList.add("hidden");
+            document.getElementById("finalScreen").classList.remove("hidden");
+
+            document.getElementById("endOmzet").innerText = formatRp(state.omzet);
+            document.getElementById("endCombo").innerText = `x${state.maxCombo} 🔥`;
+            document.getElementById("endRating").innerText = `${state.reputation.toFixed(1)} ⭐`;
+            document.getElementById("endBadgeCount").innerText = `${state.badges.size} / 4`;
+
+            const titleEl = document.getElementById("finalTitle");
+            if (state.omzet >= 12000000) {
+                titleEl.innerText = "👑 Sultan Copywriting UMKM!";
+            } else if (state.omzet >= 7000000) {
+                titleEl.innerText = "🚀 Ahli Copywriting Insan Asia!";
+            } else {
+                titleEl.innerText = "🌱 Juragan Copywriting Pemula!";
+            }
+
+            // Render Badges
+            const badgesGrid = document.getElementById("endBadgesGrid");
+            badgesGrid.innerHTML = Object.entries(BADGES_INFO).map(([key, info]) => {
+                const unlocked = state.badges.has(key);
+                return `
+                    <div class="p-3 rounded-xl border ${unlocked ? 'bg-white border-violet-300 shadow-sm' : 'bg-slate-100 border-slate-200 opacity-50'} flex items-start gap-2.5">
+                        <div class="p-2 rounded-lg ${unlocked ? 'bg-purple-100 text-violet-700' : 'bg-slate-200 text-slate-400'}">
+                            <i data-lucide="${info.icon}" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-extrabold text-purple-950">${info.title}</div>
+                            <div class="text-[10px] text-slate-500 leading-tight mt-0.5">${info.desc}</div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            saveToLeaderboard();
+            lucide.createIcons();
+        }
+
+        function saveToLeaderboard() {
+            const list = loadLB();
+            list.push({
+                name: state.playerName,
+                omzet: state.omzet,
+                combo: state.maxCombo,
+                badges: state.badges.size
+            });
+            list.sort((a, b) => b.omzet - a.omzet);
+            try { localStorage.setItem("insan_asia_tycoon_lb", JSON.stringify(list.slice(0, 8))); } catch (e) { memLB = list.slice(0, 8); }
+            renderLeaderboard();
+        }
+
+        let memLB = [];
+        function loadLB() {
+            try { return JSON.parse(localStorage.getItem("insan_asia_tycoon_lb") || "[]"); } catch (e) { return memLB.slice(); }
+        }
+        function renderLeaderboard() {
+            const container = document.getElementById("leaderboardList");
+            if (net.mode === "class") {
+                const ranked = rankedPlayers();
+                container.innerHTML = ranked.map((p, idx) => `
+                    <div class="flex items-center justify-between p-3 rounded-2xl ${p.id === net.pid ? 'bg-violet-50 border-2 border-violet-500' : idx === 0 ? 'bg-amber-50 border border-amber-300' : 'bg-slate-50 border border-slate-200'} text-xs">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-6 h-6 shrink-0 rounded-full ${idx === 0 ? 'bg-amber-400 text-purple-950 font-black' : 'bg-purple-100 text-purple-800 font-bold'} flex items-center justify-center">${idx + 1}</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-purple-950 truncate">${esc(p.name)}${p.id === net.pid ? ' (kamu)' : ''}</div>
+                                <div class="text-[10px] text-slate-500">${p.status === 'done' ? 'Selesai' : 'Sedang bermain'} • ${Number(p.badges) || 0} Lencana</div>
+                            </div>
+                        </div>
+                        <div class="font-black text-emerald-700 whitespace-nowrap">${formatRp(Number(p.omzet) || 0)}</div>
+                    </div>`).join("") || `<p class="text-xs text-slate-400 text-center py-6">Belum ada peserta.</p>`;
+                return;
+            }
+            const list = loadLB();
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Belum ada skor tersimpan. Selesaikan 5 Stage untuk masuk peringkat!</p>`;
+                return;
+            }
+            container.innerHTML = list.map((item, idx) => `
+                <div class="flex items-center justify-between p-3 rounded-2xl ${idx === 0 ? 'bg-amber-50 border border-amber-300' : 'bg-slate-50 border border-slate-200'} text-xs">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-amber-400 text-purple-950 font-black' : 'bg-purple-100 text-purple-800 font-bold'} flex items-center justify-center">
+                            ${idx + 1}
+                        </span>
+                        <div>
+                            <div class="font-extrabold text-purple-950">${esc(item.name)}</div>
+                            <div class="text-[10px] text-slate-500">Max Combo x${item.combo} • ${item.badges} Lencana</div>
+                        </div>
+                    </div>
+                    <div class="font-black text-emerald-700">${formatRp(item.omzet)}</div>
+                </div>
+            `).join("");
+        }
+
+        function resetGame() {
+            sfx.click();
+            state = {
+                playerName: state.playerName,
+                stage: 1,
+                omzet: 0,
+                combo: 1,
+                maxCombo: 1,
+                reputation: 5.0,
+                badges: new Set(),
+                s1Index: 0,
+                s1Timer: null,
+                s1TimeLeft: 15,
+                s2SelectedOrder: [],
+                s3CurrentStep: 0,
+                s4Index: 0,
+                bossSelections: { audience: null, hook: null, benefit: null, cta: null }
+            };
+            document.getElementById("finalScreen").classList.add("hidden");
+            document.getElementById("gameArena").classList.remove("hidden");
+            loadStage(1);
+        }
+
+        // Modals & Mute Toggle
+        function openModal(id) {
+            sfx.click();
+            if (id === 'leaderboardModal') renderLeaderboard();
+            document.getElementById(id).classList.remove("hidden");
+        }
+        function closeModal(id) {
+            sfx.click();
+            document.getElementById(id).classList.add("hidden");
+        }
+        function toggleMute() {
+            sfx.muted = !sfx.muted;
+            const btn = document.getElementById("muteBtn");
+            btn.innerHTML = sfx.muted
+                ? `<i data-lucide="volume-x" class="w-4 h-4 text-rose-500"></i>`
+                : `<i data-lucide="volume-2" class="w-4 h-4 text-slate-700"></i>`;
+            lucide.createIcons();
+        }
+
+        // Initialize Icons on Load
+        window.onload = () => {
+            lucide.createIcons();
+            renderLeaderboard();
+            try {
+                const kode = new URLSearchParams(location.search).get("kode");
+                if (kode) document.getElementById("classCodeInput").value = kode.replace(/\D/g, "").slice(0, 6);
+            } catch (e) {}
+            if (!net.sb) {
+                document.getElementById("joinBtn").classList.add("opacity-60");
+            }
+        };
+    </script>
+</body>
+</html>
