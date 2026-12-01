@@ -1,0 +1,92 @@
+/* =====================================================================
+   Juragan Copywriting — tema kaca glossy (dipakai game + admin)
+   Warna mengikuti variabel yang diatur JC.applyTheme() di shared.js
+   ===================================================================== */
+:root {
+  --g1: #6D28D9; --g2: #8B5CF6; --g3: #A855F7; --g4: #C026D3;
+  --glow1: rgba(236,72,153,.35); --glow2: rgba(56,189,248,.25);
+}
+html { background: var(--g2); }
+body {
+  background:
+    radial-gradient(900px 600px at 10% -10%, rgba(255,255,255,.30), transparent 60%),
+    radial-gradient(700px 500px at 100% 0%, var(--glow1), transparent 60%),
+    radial-gradient(800px 700px at 50% 120%, var(--glow2), transparent 60%),
+    linear-gradient(135deg, var(--g1) 0%, var(--g2) 45%, var(--g3) 75%, var(--g4) 100%) !important;
+  background-color: var(--g2) !important;
+  color: #1E1B2E !important;
+  transition: background .6s ease;
+}
+
+/* Dark glass header so the logo's light lettering stays readable */
+.glass-header, header.glass-top {
+  background: linear-gradient(180deg, rgba(24,10,48,.62), rgba(24,10,48,.48)) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+  border-bottom: 1px solid rgba(255,255,255,.14) !important;
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.06), 0 10px 30px -14px rgba(20,4,45,.6);
+  color: #fff;
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.76)) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.75) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 24px 60px -24px rgba(20,4,45,.55) !important;
+}
+.soft-lavender-box { background: color-mix(in srgb, var(--color-violet-50) 80%, transparent) !important; border: 1px solid var(--color-violet-200) !important; }
+.btn-violet {
+  background: linear-gradient(180deg, var(--color-violet-500) 0%, var(--color-violet-600) 55%, var(--color-violet-700) 100%) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 24px -10px var(--color-violet-700);
+  border: 1px solid var(--color-violet-800);
+  transition: filter .15s ease;
+}
+.btn-violet:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-violet:disabled { background: #A1A1AA !important; box-shadow: none; border-color: transparent; cursor: not-allowed; }
+.choice-card { background: rgba(255,255,255,.92) !important; border: 1px solid var(--color-violet-200) !important; transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.choice-card:hover { border-color: var(--color-violet-600) !important; background: var(--color-violet-50) !important; box-shadow: 0 8px 20px -12px var(--color-violet-600); }
+
+.board, .board-dark {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-violet-950) 90%, transparent), color-mix(in srgb, var(--color-violet-950) 96%, #000)) !important;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 24px 60px -24px rgba(10,2,25,.8);
+}
+.on-purple { color: rgba(255,255,255,.85) !important; }
+.on-purple a { color: #fff !important; }
+
+/* Glossy logo: transparent PNG + soft glow + moving shine clipped to the logo */
+.logo-wrap { position: relative; display: inline-block; line-height: 0; }
+.logo-wrap img { display: block; height: 100%; width: auto; filter: drop-shadow(0 4px 14px rgba(167,139,250,.55)) drop-shadow(0 0 1px rgba(255,255,255,.7)); }
+.logo-wrap::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.85) 50%, transparent 62%);
+  background-size: 260% 100%; background-repeat: no-repeat;
+  -webkit-mask: url(logo.png) center / contain no-repeat; mask: url(logo.png) center / contain no-repeat;
+  mix-blend-mode: screen; animation: jc-sheen 5s ease-in-out infinite;
+}
+@keyframes jc-sheen { 0% { background-position: 160% 0; } 55%, 100% { background-position: -60% 0; } }
+.logo-band {
+  background:
+    radial-gradient(500px 160px at 50% 0%, rgba(255,255,255,.18), transparent 70%),
+    linear-gradient(135deg, var(--color-violet-950), var(--color-violet-800));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(0,0,0,.25);
+}
+
+/* Characters */
+@keyframes jc-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes jc-pop { 0% { transform: scale(.3); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+.char-bob { animation: jc-bob 1.6s ease-in-out infinite; }
+.char-pop { animation: jc-pop .45s cubic-bezier(.2,.9,.3,1.4) both; }
+.char-pick { transition: transform .15s ease, box-shadow .15s ease, border-color .15s; }
+.char-pick:hover { transform: translateY(-3px); }
+.char-pick[aria-pressed="true"] { border-color: var(--color-violet-600) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-violet-500) 35%, transparent), 0 12px 24px -12px var(--color-violet-700); background: var(--color-violet-50) !important; }
+
+.swatch[aria-pressed="true"] { outline: 3px solid #1E1B2E; outline-offset: 2px; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-card { background: #fff !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-wrap::after, .char-bob, .char-pop { animation: none; }
+}

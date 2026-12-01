@@ -1,51 +1,59 @@
-# Juragan Copywriting: UMKM Tycoon — Versi Live Kelas
+# Juragan Copywriting: UMKM Tycoon — Insan Asia (versi live kelas)
 
-Game pelatihan copywriting UMKM dengan **mode kelas live** seperti Wayground/Quizizz:
+Game pelatihan copywriting UMKM untuk dimainkan bersama di kelas, seperti Wayground/Quizizz.
 
-- Peserta membuka link, mengisi **kode kelas 6 digit** dan **nama**, lalu menunggu di ruang tunggu.
-- Admin menekan **Mulai Balapan**, dan semua peserta otomatis masuk ke game.
-- Di layar admin, setiap peserta tampil sebagai **mobil balap** yang maju setiap kali menjawab benar. Jalurnya otomatis berpindah sesuai peringkat omzet, jadi terlihat saat ada yang menyalip.
-- Di akhir game, peserta melihat **peringkat kelas dari teratas sampai terakhir**, yang terus diperbarui secara live.
-- Admin bisa menutup sesi untuk menampilkan **podium juara**, mengunduh peringkat sebagai CSV, dan mengeluarkan peserta.
+## Fitur
 
-## Isi folder
+- **Masuk sebagai Peserta atau Admin** dari halaman awal game.
+- **Admin membuat room sendiri.** Setiap room punya kode kelas 6 digit, lalu admin memantau peserta secara live.
+- **Ruang tunggu dengan pilihan karakter.** Ada 8 karakter orisinal (Pak Juragan, Mbak Hijab, Chef Bakso, Mas Kurir, Kak Kreator, Si Oyen, Robo Admin, Astro Cuan).
+- **Balapan live di layar admin.** Setiap peserta tampil dengan karakternya di atas kart, maju setiap kali menjawab benar, dan pindah jalur sesuai peringkat.
+- **Pengaturan room oleh admin** (langsung berlaku di HP peserta):
+  - 6 tema warna: Ungu Kaca, Biru Samudra, Hijau Segar, Jingga Senja, Malam Elegan, Pink Pastel
+  - Musik ruang tunggu dan musik balapan: Santai, Semangat, Balapan, Gamelan ceria, atau lagu mp3 sendiri
+  - Waktu per soal Stage 1: 10, 15, 20, atau 30 detik
+  - Peringkat live di HP peserta: tampil atau disembunyikan
+  - Musik di HP peserta: nyala atau mati (bawaannya mati, supaya kelas tidak ramai)
+- **Peringkat akhir dari teratas sampai terakhir**, podium juara, dan tombol unduh CSV.
+
+## Isi file
 
 | File | Fungsi |
 |---|---|
-| `index.html` | Halaman game untuk peserta |
-| `admin.html` | Panel admin (login, buat sesi, pantau balapan) |
+| `index.html` | Halaman game (peserta + pintu masuk admin) |
+| `admin.html` | Panel admin (room, pengaturan, balapan live) |
+| `shared.js` | Tema, karakter, dan mesin musik |
+| `theme.css` | Tampilan kaca glossy dan logo |
 | `config.js` | URL dan kunci Supabase |
-| `setup.sql` | Skrip pembuat tabel database, dijalankan sekali |
+| `logo.png`, `logo-mark.png` | Logo Insan Asia (transparan) dan ikon tab browser |
+| `musik/` | Tempat menaruh lagu mp3 sendiri (opsional) |
+| `setup.sql` | Skrip database (sudah diterapkan di project `gogame`) |
 
-## Langkah 1: Siapkan database Supabase
+## Upload ke GitHub
 
-1. Buka project Supabase kamu, lalu buka **SQL Editor** dan pilih **New query**.
-2. Tempel **seluruh isi `setup.sql`**, lalu klik **Run**.
-3. Buka **Authentication → Users → Add user → Create new user**. Isi email dan password admin, lalu centang **Auto Confirm User**.
-4. Kembali ke SQL Editor dan jalankan perintah berikut (ganti emailnya dengan email admin tadi):
-   ```sql
-   insert into public.jc_admins (email) values ('emailkamu@gmail.com');
-   ```
+1. Buka repository kamu, lalu klik **Add file → Upload files**.
+2. Seret **semua file dan folder di atas** sekaligus, termasuk folder `musik`. Semua file harus berada langsung di halaman utama repository, bukan di dalam subfolder lain. Lalu klik **Commit changes**.
+3. Pastikan **Settings → Pages** memakai branch `main`, folder `/ (root)`.
+4. Tunggu 1–2 menit, lalu buka website kamu.
 
-## Langkah 2: Upload ke GitHub Pages
+## Supabase
 
-1. Buat repository baru di GitHub, misalnya `juragan-copywriting`, dengan status **Public**.
-2. Klik **Add file → Upload files**, lalu upload keempat file di atas dan klik **Commit**.
-3. Buka **Settings → Pages**. Di bagian *Build and deployment*, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu klik **Save**.
-4. Tunggu 1–2 menit. Website kamu akan aktif di:
-   - Peserta: `https://USERNAME.github.io/juragan-copywriting/`
-   - Admin: `https://USERNAME.github.io/juragan-copywriting/admin.html`
+Project **gogame** sudah siap: semua tabel, pengaturan room, karakter, dan akun admin **gameonline@insanasia.id** sudah aktif. Kamu tidak perlu menjalankan apa pun.
+`setup.sql` hanya dipakai kalau suatu saat kamu pindah ke project Supabase lain. Jalankan seluruh isinya di SQL Editor, lalu buat akun admin di Authentication → Users dan daftarkan emailnya:
 
-## Cara memakai saat kelas
+```sql
+insert into public.jc_admins (email) values ('email-admin@domain.com');
+```
 
-1. Buka halaman admin, login, ketik nama kelas, lalu klik **+ Sesi Baru**. Kode 6 digit akan muncul dalam ukuran besar.
-2. Tampilkan layar admin di proyektor. Peserta membuka link (link yang disalin dari admin sudah berisi kodenya), lalu mengisi nama.
-3. Setelah semua peserta masuk ruang tunggu, klik **▶ Mulai Balapan**.
-4. Kalau sudah selesai, klik **■ Tutup Sesi & Umumkan Juara** untuk menampilkan podium.
+## Cara memakai di kelas
 
-## Catatan
+1. Buka website, pilih tab **Masuk sebagai Admin**, lalu login.
+2. Ketik nama kelas dan klik **+ Room baru**. Kode 6 digit akan muncul dalam ukuran besar.
+3. Atur tema, musik, dan waktu soal, lalu klik **Simpan pengaturan**. Klik **Putar musik di layar ini** supaya musik keluar dari speaker proyektor.
+4. Peserta membuka link, memasukkan kode dan nama, lalu memilih karakter di ruang tunggu.
+5. Klik **Mulai balapan**. Saat selesai, klik **Tutup room dan umumkan juara**.
 
-- Kunci `sb_publishable_…` di `config.js` memang dirancang untuk dipasang di website publik. Keamanan dijaga oleh aturan RLS: peserta hanya bisa mengubah skornya sendiri (memakai token rahasia), dan hanya email yang terdaftar di `jc_admins` yang bisa membuat atau menutup sesi.
-- **Jangan pernah** memasukkan kunci `service_role` atau `sb_secret_…` ke file mana pun.
-- Kalau peserta me-refresh halaman, ia tetap tercatat sebagai peserta yang sama, tetapi game-nya mulai lagi dari Stage 1.
-- Tombol "Latihan sendiri tanpa kode kelas" tetap bisa dipakai tanpa database.
+## Lagu sendiri
+
+Upload file mp3 ke folder `musik/` di GitHub, misalnya `musik/lagu-semangat.mp3`. Lalu di Pengaturan room, pilih musik **Lagu sendiri (URL mp3)** dan isi `musik/lagu-semangat.mp3`.
+Pakailah lagu yang memang boleh kamu gunakan, misalnya lagu bebas royalti.

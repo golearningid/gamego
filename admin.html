@@ -4,74 +4,83 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Live | Juragan Copywriting</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="icon" type="image/png" href="logo-mark.png">
+    <link rel="stylesheet" href="theme.css">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
+<script src="shared.js"></script>
 <style>
-  body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg, #2E1065 0%, #4C1D95 50%, #5B21B6 100%); min-height: 100vh; color: #1E1B4B; }
-  .glass-card { background: rgba(255,255,255,0.98); border: 1px solid #EDE9FE; box-shadow: 0 20px 40px -15px rgba(46,16,101,0.35); }
-  .btn-violet { background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%); transition: all .2s; }
-  .btn-violet:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(124,58,237,.5); }
-  .btn-violet:disabled { opacity: .5; cursor: not-allowed; }
-  input:focus, select:focus, button:focus-visible { outline: 3px solid #A78BFA; outline-offset: 2px; }
+  /*
+    VOICE: an instructor's control screen, readable from the back of a room.
+    IDEA: a race board on asphalt, like a kart-track timing screen.
+    PICTURE: grey asphalt lanes with dashed lines, real-looking cars, chequered finish.
+    COLOUR and TYPE: white sheets on light grey, ink, one blue brand, medal colours; Plus Jakarta Sans.
+    LAYOUT: class code and controls on top, race board, then the full ranking table.
+  */
+  body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #F4F4F5; min-height: 100vh; color: #18181B; }
+  .glass-card { background: #fff; border: 1px solid #E4E4E7; box-shadow: 0 1px 2px rgba(24,24,27,.05); }
+  .btn-violet { background: #1D4ED8; color: #fff; transition: background-color .15s; }
+  .btn-violet:hover:not(:disabled) { background: #1E40AF; }
+  .btn-violet:disabled { background: #3F3F46; color: #D4D4D8; cursor: not-allowed; }
+  input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }
 
   /* Race track */
   .track { position: relative; }
   .lane { position: absolute; left: 0; right: 0; transition: top .7s cubic-bezier(.2,.8,.2,1); }
   .road {
     background:
-      repeating-linear-gradient(90deg, transparent 0 18px, rgba(255,255,255,.12) 18px 30px) center/100% 2px no-repeat,
-      #3B0764;
+      repeating-linear-gradient(90deg, transparent 0 16px, rgba(255,255,255,.55) 16px 30px) center/100% 2px no-repeat,
+      linear-gradient(#4B4B52, #3A3A40);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.08), inset 0 -2px 0 rgba(0,0,0,.25);
   }
-  .stage-mark { position: absolute; top: 4px; bottom: 4px; width: 1px; background: rgba(196,181,253,.25); }
-  .finish { background: repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0/8px 8px; }
+  .stage-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(250,250,250,.18); }
+  .finish { background: repeating-conic-gradient(#fff 0 25%, #18181B 0 50%) 0 0/8px 8px; }
   .car { position: absolute; top: 50%; transform: translate(-50%, -50%); transition: left .9s cubic-bezier(.2,.8,.2,1); }
-  .car.boost svg { filter: drop-shadow(0 0 8px #FBBF24); }
+  .car.boost svg { filter: drop-shadow(0 0 6px rgba(250,204,21,.9)); }
   .idle { opacity: .45; }
   @keyframes bob { 0%,100% { transform: translate(-50%,-50%); } 50% { transform: translate(-50%,-58%); } }
-  .car.moving { animation: bob .5s ease-in-out 2; }
+  .car.moving { animation: bob .4s ease-in-out 2; }
   .podium-step { transition: height .8s ease; }
   @media (prefers-reduced-motion: reduce) { .lane, .car, .podium-step { transition: none; } .car.moving { animation: none; } }
 </style>
 </head>
 <body class="flex flex-col">
 
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-purple-100 px-4 py-3 shadow-md">
+<header class="glass-top md:sticky top-0 z-40 px-4 py-3">
   <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center gap-2.5">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-900 to-violet-600 text-white flex items-center justify-center font-extrabold">IA</div>
-      <div>
-        <div class="font-extrabold text-purple-950 tracking-tight">Panel Admin Live</div>
-        <p class="text-[11px] text-slate-500 font-medium">Juragan Copywriting: UMKM Tycoon</p>
-      </div>
+    <div class="flex items-center gap-3">
+      <span class="logo-wrap h-10 sm:h-11"><img src="logo.png" alt="Insan Asia — Learn, Grow, Excel"></span>
+      <span class="pl-3 border-l border-white/20 text-[12px] leading-tight text-white/80 font-medium">Panel Admin<br><span class="text-white font-semibold">Juragan Copywriting</span></span>
     </div>
     <div id="whoBox" class="hidden items-center gap-2">
-      <span id="whoEmail" class="hidden sm:inline text-xs font-bold text-slate-600"></span>
-      <button id="logoutBtn" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Keluar</button>
+      <span id="whoEmail" class="hidden sm:inline text-xs font-semibold text-white/80"></span>
+      <button id="logoutBtn" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold">Keluar</button>
     </div>
   </div>
 </header>
 
-<main class="max-w-7xl mx-auto w-full px-4 py-6 flex-grow">
+<main class="max-w-7xl mx-auto w-full px-4 py-6 grow">
 
   <!-- LOGIN -->
-  <section id="loginView" class="glass-card rounded-3xl p-6 sm:p-10 max-w-md mx-auto mt-6">
-    <h1 class="text-2xl font-extrabold text-purple-950">Masuk sebagai Admin</h1>
+  <section id="loginView" class="glass-card rounded-xl p-6 sm:p-10 max-w-md mx-auto mt-6 overflow-hidden">
+    <div class="logo-band -mx-6 sm:-mx-10 -mt-6 sm:-mt-10 mb-6 py-6 flex justify-center"><span class="logo-wrap h-16"><img src="logo.png" alt="Insan Asia — Learn, Grow, Excel"></span></div>
+    <h1 class="text-2xl font-semibold text-zinc-950">Masuk sebagai Admin</h1>
     <p class="text-sm text-slate-600 mt-1 mb-5">Pantau peserta yang sedang bermain secara langsung.</p>
     <form id="loginForm" class="space-y-3">
       <div>
-        <label for="email" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Email admin</label>
-        <input id="email" type="email" required autocomplete="username" class="w-full px-4 py-3 rounded-2xl border-2 border-purple-200 font-semibold text-base">
+        <label for="email" class="block text-xs font-bold text-slate-500 mb-1.5">Email admin</label>
+        <input id="email" type="email" required autocomplete="username" class="w-full px-4 py-3 rounded-lg border border-zinc-300 font-semibold text-base">
       </div>
       <div>
-        <label for="password" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Password</label>
-        <input id="password" type="password" required autocomplete="current-password" class="w-full px-4 py-3 rounded-2xl border-2 border-purple-200 font-semibold text-base">
+        <label for="password" class="block text-xs font-bold text-slate-500 mb-1.5">Password</label>
+        <input id="password" type="password" required autocomplete="current-password" class="w-full px-4 py-3 rounded-lg border border-zinc-300 font-semibold text-base">
       </div>
       <p id="loginError" class="hidden text-xs font-bold text-rose-600"></p>
-      <button id="loginBtn" type="submit" class="btn-violet w-full py-3.5 rounded-2xl text-white font-extrabold">MASUK</button>
+      <button id="loginBtn" type="submit" class="btn-violet w-full py-3.5 rounded-lg text-white font-semibold">Masuk</button>
     </form>
   </section>
 
@@ -79,90 +88,138 @@
   <section id="dashView" class="hidden space-y-5">
 
     <!-- Session picker -->
-    <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-end gap-3">
+    <div class="glass-card rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-end gap-3">
       <div class="flex-1">
-        <label for="sessionSelect" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Pilih sesi kelas</label>
-        <select id="sessionSelect" class="w-full p-3 rounded-xl border-2 border-purple-200 font-semibold text-base bg-white"></select>
+        <label for="sessionSelect" class="block text-xs font-bold text-slate-500 mb-1.5">Pilih room</label>
+        <select id="sessionSelect" class="w-full p-3 rounded-xl border border-zinc-300 font-semibold text-base bg-white"></select>
       </div>
       <div class="flex-1">
-        <label for="newTitle" class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Atau buat sesi baru</label>
+        <label for="newTitle" class="block text-xs font-bold text-slate-500 mb-1.5">Atau buat room baru</label>
         <div class="flex gap-2">
-          <input id="newTitle" maxlength="80" placeholder="Contoh: Pelatihan UMKM Bandung, 30 Nov" class="flex-1 min-w-0 px-4 py-3 rounded-xl border-2 border-purple-200 font-semibold text-base">
-          <button id="createBtn" class="btn-violet px-4 rounded-xl text-white font-extrabold text-sm whitespace-nowrap">+ Sesi Baru</button>
+          <input id="newTitle" maxlength="80" placeholder="Contoh: Pelatihan UMKM Bandung, 30 Nov" class="flex-1 min-w-0 px-4 py-3 rounded-xl border border-zinc-300 font-semibold text-base">
+          <button id="createBtn" class="btn-violet px-4 rounded-xl text-white font-semibold text-sm whitespace-nowrap">+ Room baru</button>
         </div>
       </div>
     </div>
 
-    <div id="noSession" class="glass-card rounded-3xl p-8 text-center text-slate-600 hidden">
-      Belum ada sesi. Buat sesi baru untuk mendapatkan <strong>kode kelas</strong>.
+    <div id="noSession" class="glass-card rounded-xl p-8 text-center text-slate-600 hidden">
+      Belum ada room. Buat room baru untuk mendapatkan <strong>kode kelas</strong>.
     </div>
 
     <div id="sessionPanel" class="hidden space-y-5">
       <!-- Hero: code + controls -->
-      <div class="rounded-3xl bg-purple-950 text-white p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center shadow-2xl">
+      <div class="glass-card rounded-xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
         <div class="lg:col-span-7">
           <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span id="statusPill" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-400 text-purple-950">LOBBY</span>
-            <span id="sessionTitle" class="text-sm font-bold text-purple-200"></span>
+            <span id="statusPill" class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-400 text-zinc-950">Menunggu peserta</span>
+            <span id="sessionTitle" class="text-sm font-semibold text-zinc-600"></span>
           </div>
-          <div class="text-xs font-bold text-purple-300 uppercase">Buka link ini lalu masukkan kode:</div>
+          <div class="text-sm font-semibold text-zinc-600">Peserta membuka link ini lalu memasukkan kode</div>
           <div class="flex flex-wrap items-center gap-2 mt-1">
-            <code id="joinLink" class="text-xs sm:text-sm bg-purple-900 px-3 py-2 rounded-xl break-all"></code>
-            <button id="copyLinkBtn" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Salin link</button>
+            <code id="joinLink" class="text-xs sm:text-sm bg-zinc-100 text-zinc-800 px-3 py-2 rounded-md break-all"></code>
+            <button id="copyLinkBtn" class="px-3 py-2 rounded-md border border-zinc-300 hover:bg-zinc-50 text-xs font-semibold">Salin link</button>
           </div>
-          <div class="mt-4 text-xs font-bold text-purple-300 uppercase">Kode Kelas</div>
-          <div id="bigCode" class="font-black tracking-[0.18em] text-amber-300 leading-none" style="font-size:clamp(44px,8vw,88px)">------</div>
+          <div class="mt-4 text-sm font-semibold text-zinc-600">Kode kelas</div>
+          <div id="bigCode" class="font-bold tracking-[0.14em] text-zinc-900 leading-none tabular-nums" style="font-size:clamp(44px,8vw,88px)">------</div>
         </div>
         <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-          <div class="p-3 rounded-2xl bg-purple-900/80"><div class="text-[11px] text-purple-300 font-bold uppercase">Peserta</div><div id="stTotal" class="text-2xl font-black">0</div></div>
-          <div class="p-3 rounded-2xl bg-purple-900/80"><div class="text-[11px] text-purple-300 font-bold uppercase">Sedang main</div><div id="stPlaying" class="text-2xl font-black text-emerald-300">0</div></div>
-          <div class="p-3 rounded-2xl bg-purple-900/80"><div class="text-[11px] text-purple-300 font-bold uppercase">Selesai</div><div id="stDone" class="text-2xl font-black text-amber-300">0</div></div>
-          <div class="p-3 rounded-2xl bg-purple-900/80"><div class="text-[11px] text-purple-300 font-bold uppercase">Omzet teratas</div><div id="stTop" class="text-base font-black whitespace-nowrap">Rp 0</div></div>
-          <button id="startBtn" class="btn-violet col-span-2 py-3.5 rounded-2xl font-extrabold text-sm">▶ MULAI BALAPAN</button>
-          <button id="endBtn" class="col-span-2 py-3 rounded-2xl bg-rose-500 hover:bg-rose-400 font-extrabold text-sm">■ TUTUP SESI & UMUMKAN JUARA</button>
+          <div class="p-3 rounded-lg bg-zinc-50 border border-zinc-200"><div class="text-xs text-zinc-500 font-semibold">Peserta</div><div id="stTotal" class="text-2xl font-bold tabular-nums">0</div></div>
+          <div class="p-3 rounded-lg bg-zinc-50 border border-zinc-200"><div class="text-xs text-zinc-500 font-semibold">Sedang main</div><div id="stPlaying" class="text-2xl font-bold text-emerald-700 tabular-nums">0</div></div>
+          <div class="p-3 rounded-lg bg-zinc-50 border border-zinc-200"><div class="text-xs text-zinc-500 font-semibold">Selesai</div><div id="stDone" class="text-2xl font-bold text-amber-700 tabular-nums">0</div></div>
+          <div class="p-3 rounded-lg bg-zinc-50 border border-zinc-200"><div class="text-xs text-zinc-500 font-semibold">Omzet teratas</div><div id="stTop" class="text-base font-bold whitespace-nowrap tabular-nums">Rp 0</div></div>
+          <button id="startBtn" class="btn-violet col-span-2 py-3.5 rounded-lg font-semibold text-sm">Mulai balapan</button>
+          <button id="endBtn" class="col-span-2 py-3 rounded-lg border border-rose-300 text-rose-700 hover:bg-rose-50 font-semibold text-sm">Tutup room dan umumkan juara</button>
+        </div>
+      </div>
+
+      <!-- Room settings -->
+      <div class="glass-card rounded-xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-zinc-950">Pengaturan room</h2>
+            <p class="text-xs text-zinc-500">Berlaku langsung di layar semua peserta begitu disimpan.</p>
+          </div>
+          <button id="saveSettingsBtn" class="btn-violet px-4 py-2.5 rounded-lg font-semibold text-sm">Simpan pengaturan</button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div>
+            <div class="text-sm font-semibold text-zinc-800 mb-2">Tema warna</div>
+            <div id="themeSwatches" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-3 gap-2"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="setLobbyMusic" class="block text-sm font-semibold text-zinc-800 mb-1.5">Musik ruang tunggu</label>
+              <select id="setLobbyMusic" class="w-full p-2.5 rounded-lg border border-violet-200 bg-white text-base"></select>
+            </div>
+            <div>
+              <label for="setRaceMusic" class="block text-sm font-semibold text-zinc-800 mb-1.5">Musik saat balapan</label>
+              <select id="setRaceMusic" class="w-full p-2.5 rounded-lg border border-violet-200 bg-white text-base"></select>
+            </div>
+            <div id="urlRow" class="sm:col-span-2 hidden">
+              <label for="setMusicUrl" class="block text-sm font-semibold text-zinc-800 mb-1.5">Link lagu sendiri (.mp3)</label>
+              <input id="setMusicUrl" maxlength="300" placeholder="contoh: musik/lagu-semangat.mp3 atau https://…/lagu.mp3" class="w-full p-2.5 rounded-lg border border-violet-200 bg-white text-base">
+              <p class="text-[11px] text-zinc-500 mt-1">Paling mudah: upload file mp3 ke folder <code>musik/</code> di repository GitHub, lalu tulis <code>musik/namafile.mp3</code>.</p>
+            </div>
+            <div>
+              <label for="setTimer" class="block text-sm font-semibold text-zinc-800 mb-1.5">Waktu per soal Stage 1</label>
+              <select id="setTimer" class="w-full p-2.5 rounded-lg border border-violet-200 bg-white text-base">
+                <option value="10">10 detik (sulit)</option><option value="15">15 detik (normal)</option>
+                <option value="20">20 detik (santai)</option><option value="30">30 detik (pemula)</option>
+              </select>
+            </div>
+            <div class="flex flex-col justify-end gap-2">
+              <label class="flex items-center gap-2 text-sm text-zinc-800"><input id="setShowRank" type="checkbox" class="w-5 h-5 accent-violet-600"> Tampilkan peringkat live di HP peserta</label>
+              <label class="flex items-center gap-2 text-sm text-zinc-800"><input id="setPlayerMusic" type="checkbox" class="w-5 h-5 accent-violet-600"> Putar musik juga di HP peserta</label>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-violet-100 flex flex-wrap items-center gap-3">
+          <button id="musicToggle" class="px-4 py-2.5 rounded-lg border border-violet-300 bg-white hover:bg-violet-50 text-violet-800 font-semibold text-sm">Putar musik di layar ini</button>
+          <label class="flex items-center gap-2 text-sm text-zinc-700">Volume <input id="musicVol" type="range" min="0" max="100" value="60" class="accent-violet-600"></label>
+          <span id="nowPlaying" class="text-xs text-zinc-500">Musik mati</span>
         </div>
       </div>
 
       <!-- Podium (shown when ended) -->
-      <div id="podiumBox" class="hidden glass-card rounded-3xl p-5 sm:p-7">
-        <h2 class="text-xl font-extrabold text-purple-950 text-center mb-5">🏆 Juara Kelas</h2>
+      <div id="podiumBox" class="hidden glass-card rounded-xl p-5 sm:p-7">
+        <h2 class="text-xl font-semibold text-zinc-950 text-center mb-5">Juara kelas</h2>
         <div id="podium" class="grid grid-cols-3 gap-3 items-end max-w-2xl mx-auto"></div>
       </div>
 
       <!-- Lobby chips -->
-      <div id="lobbyBox" class="glass-card rounded-3xl p-5">
+      <div id="lobbyBox" class="glass-card rounded-xl p-5">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-base font-extrabold text-purple-950">Ruang Tunggu</h2>
+          <h2 class="text-lg font-bold text-zinc-950">Ruang tunggu</h2>
           <span class="text-xs text-slate-500">Peserta muncul di sini begitu memasukkan kode</span>
         </div>
-        <div id="lobbyChips" class="flex flex-wrap gap-2"></div>
+        <div id="lobbyChips" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-8 gap-3"></div>
       </div>
 
       <!-- Race -->
-      <div class="rounded-3xl bg-[#1E0A3C] text-white p-4 sm:p-6 shadow-2xl">
+      <div class="rounded-xl board text-white p-4 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-          <h2 class="text-lg font-extrabold flex items-center gap-2">🏁 Balapan Live</h2>
-          <span class="text-[11px] text-purple-300">Mobil maju tiap jawaban benar • urutan jalur = peringkat omzet</span>
+          <h2 class="text-lg font-semibold flex items-center gap-2">Balapan live</h2>
+          <span class="text-[12px] text-violet-200">Mobil maju tiap jawaban benar • urutan jalur = peringkat omzet</span>
         </div>
-        <div class="hidden sm:grid grid-cols-[2.25rem_9.5rem_1fr_6.5rem] gap-2 text-[10px] font-bold text-purple-400 uppercase mt-3 mb-1 px-1">
+        <div class="hidden sm:grid grid-cols-[2.25rem_9.5rem_1fr_6.5rem] gap-2 text-[11px] font-semibold text-violet-200 mt-3 mb-1 px-1">
           <span></span><span></span>
           <div class="grid grid-cols-5 text-center"><span>Stage 1</span><span>Stage 2</span><span>Stage 3</span><span>Stage 4</span><span>Boss</span></div>
           <span class="text-right">Omzet</span>
         </div>
         <div id="track" class="track mt-2"></div>
-        <p id="trackEmpty" class="text-sm text-purple-300 text-center py-8">Belum ada peserta. Bagikan kode kelas di atas.</p>
+        <p id="trackEmpty" class="text-sm text-violet-200 text-center py-8">Belum ada peserta. Bagikan kode kelas di atas.</p>
       </div>
 
       <!-- Leaderboard table -->
-      <div class="glass-card rounded-3xl p-4 sm:p-6">
+      <div class="glass-card rounded-xl p-4 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="text-lg font-extrabold text-purple-950">Peringkat Teratas → Terakhir</h2>
+          <h2 class="text-lg font-semibold text-zinc-950">Peringkat Teratas → Terakhir</h2>
           <button id="csvBtn" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">Unduh CSV</button>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-sm">
             <thead>
-              <tr class="text-left text-[11px] uppercase text-slate-500 border-b border-slate-200">
+              <tr class="text-left text-[11px] text-slate-500 border-b border-slate-200">
                 <th class="py-2 pr-2">#</th><th class="py-2 pr-2">Nama</th><th class="py-2 pr-2">Posisi</th>
                 <th class="py-2 pr-2 text-right">Omzet</th><th class="py-2 pr-2 text-right">Max Combo</th>
                 <th class="py-2 pr-2 text-right">Rating</th><th class="py-2 pr-2 text-right">Lencana</th><th class="py-2 pr-2">Status</th><th></th>
@@ -176,11 +233,10 @@
   </section>
 </main>
 
-<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-sm bg-emerald-600 opacity-0 pointer-events-none transition-opacity"></div>
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-lg shadow-lg text-white font-bold text-sm bg-emerald-600 opacity-0 pointer-events-none transition-opacity"></div>
 
 <script>
 {
-  const COLORS = ["#F59E0B","#10B981","#3B82F6","#EF4444","#EC4899","#14B8A6","#F97316","#84CC16","#06B6D4","#A855F7","#EAB308","#F43F5E"];
   const STEPS = 16;
   const laneH = () => (window.innerWidth < 640 ? 92 : 56);
   const $ = id => document.getElementById(id);
@@ -190,29 +246,16 @@
   let sb = null;
   try { sb = window.supabase.createClient(JC_CONFIG.SUPABASE_URL, JC_CONFIG.SUPABASE_KEY); } catch (e) {}
 
-  const S = { sessions: [], current: null, players: new Map(), channel: null, lanes: new Map(), lastProgress: new Map() };
+  const S = { sessions: [], current: null, players: new Map(), channel: null, lanes: new Map(), lastProgress: new Map(), seen: new Set(), musicOn: false, draft: null };
 
   function toast(msg, ok = true) {
     const t = $("toast");
     t.textContent = msg;
-    t.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-sm transition-opacity ${ok ? "bg-emerald-600" : "bg-rose-600"} opacity-100`;
+    t.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-lg shadow-lg text-white font-bold text-sm transition-opacity ${ok ? "bg-emerald-600" : "bg-rose-600"} opacity-100`;
     clearTimeout(toast._t);
     toast._t = setTimeout(() => t.classList.replace("opacity-100", "opacity-0"), 2600);
   }
 
-  function colorFor(id) {
-    let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-    return COLORS[h % COLORS.length];
-  }
-  function carSVG(color) {
-    return `<svg width="46" height="26" viewBox="0 0 46 26" aria-hidden="true">
-      <path d="M4 16 Q5 9 12 8 L18 3 Q20 2 23 2 L31 2 Q34 2 36 5 L39 9 Q44 10 44 15 L44 18 Q44 20 42 20 L4 20 Q2 20 2 18 Z" fill="${color}"/>
-      <path d="M19 4.5 L23 4 L23 8.5 L15 8.5 Z M25 4 L31 4 Q33 4 34 6 L35.5 8.5 L25 8.5 Z" fill="#E0F2FE" opacity=".9"/>
-      <rect x="3" y="12" width="40" height="2" fill="#fff" opacity=".35"/>
-      <circle cx="12" cy="20" r="4.5" fill="#111"/><circle cx="12" cy="20" r="2" fill="#9CA3AF"/>
-      <circle cx="35" cy="20" r="4.5" fill="#111"/><circle cx="35" cy="20" r="2" fill="#9CA3AF"/>
-    </svg>`;
-  }
 
   function ranked() {
     return [...S.players.values()].sort((a, b) =>
@@ -223,7 +266,7 @@
     return p.status === "playing" && Date.now() - new Date(p.updated_at).getTime() > 90000;
   }
   function posText(p) {
-    if (p.status === "done") return "Finis 🏁";
+    if (p.status === "done") return "Finis";
     if (p.status === "lobby") return "Ruang tunggu";
     const st = Math.min(5, Math.max(1, p.stage));
     return st === 5 ? "Boss Battle" : `Stage ${st}`;
@@ -287,17 +330,17 @@
     $("createBtn").disabled = true;
     for (let i = 0; i < 6; i++) {
       const n = crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000;
-      const { data, error } = await sb.from("jc_sessions").insert({ code: String(n), title }).select().single();
+      const { data, error } = await sb.from("jc_sessions").insert({ code: String(n), title, settings: JC.DEFAULT_SETTINGS }).select().single();
       if (!error) {
         $("newTitle").value = "";
         $("createBtn").disabled = false;
-        toast(`Sesi dibuat. Kode kelas: ${data.code}`);
+        toast(`Room dibuat. Kode kelas: ${data.code}`);
         return loadSessions(data.id);
       }
       if (error.code !== "23505") break;
     }
     $("createBtn").disabled = false;
-    toast("Gagal membuat sesi", false);
+    toast("Gagal membuat room", false);
   });
 
   async function setStatus(status) {
@@ -309,27 +352,28 @@
     S.current = data;
     renderHero();
     if (status === "live") toast("Balapan dimulai! Layar peserta otomatis masuk game.");
-    if (status === "ended") { renderPodium(); try { confetti({ particleCount: 180, spread: 100, origin: { y: .5 } }); } catch (e) {} }
+    if (status === "ended") { if (S.musicOn) { JC.music.stop(); JC.music.fanfare(); } renderPodium(); try { confetti({ particleCount: 180, spread: 100, origin: { y: .5 } }); } catch (e) {} }
   }
   $("startBtn").addEventListener("click", () => setStatus("live"));
   $("endBtn").addEventListener("click", () => {
-    if (window.confirm("Tutup sesi? Peserta baru tidak bisa bergabung lagi.")) setStatus("ended");
+    if (window.confirm("Tutup room? Peserta baru tidak bisa bergabung lagi.")) setStatus("ended");
   });
 
   async function openSession(id) {
     S.current = S.sessions.find(s => s.id === id) || null;
     if (!S.current) return;
     if (S.channel) { sb.removeChannel(S.channel); S.channel = null; }
-    S.players = new Map(); S.lanes = new Map(); S.lastProgress = new Map();
+    S.players = new Map(); S.lanes = new Map(); S.lastProgress = new Map(); S.seen = new Set();
     $("track").innerHTML = "";
     $("sessionPanel").classList.remove("hidden");
     renderHero();
+    syncSettingsFromRoom(true);
     await refreshPlayers();
     S.channel = sb.channel("jc-admin-" + id)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "jc_players", filter: "session_id=eq." + id }, p => { S.players.set(p.new.id, p.new); renderAll(); })
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "jc_players", filter: "session_id=eq." + id }, p => { S.players.set(p.new.id, p.new); renderAll(); })
       .on("postgres_changes", { event: "DELETE", schema: "public", table: "jc_players" }, p => { if (p.old && S.players.delete(p.old.id)) renderAll(); })
-      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "jc_sessions", filter: "id=eq." + id }, p => { S.current = p.new; renderHero(); })
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "jc_sessions", filter: "id=eq." + id }, p => { S.current = p.new; renderHero(); syncSettingsFromRoom(); })
       .subscribe();
   }
 
@@ -340,6 +384,84 @@
     renderAll();
   }
 
+  /* ---------- ROOM SETTINGS ---------- */
+  const trackOpts = Object.entries(JC.TRACKS).map(([k, t]) => `<option value="${k}">${t.name}</option>`).join("");
+  $("setLobbyMusic").innerHTML = trackOpts;
+  $("setRaceMusic").innerHTML = trackOpts;
+
+  function renderSwatches() {
+    const cur = S.draft ? S.draft.theme : "ungu";
+    $("themeSwatches").innerHTML = Object.entries(JC.THEMES).map(([k, t]) => `
+      <button type="button" data-theme="${k}" aria-pressed="${k === cur}" class="swatch flex flex-col items-center gap-1 p-2 rounded-lg bg-white border border-violet-100 hover:border-violet-400">
+        <span class="w-full h-9 rounded-md" style="background:linear-gradient(135deg,${t.bg.join(",")});box-shadow:inset 0 1px 0 rgba(255,255,255,.5)"></span>
+        <span class="text-[11px] font-semibold text-zinc-800">${t.name}</span>
+      </button>`).join("");
+  }
+  $("themeSwatches").addEventListener("click", e => {
+    const b = e.target.closest("[data-theme]"); if (!b || !S.draft) return;
+    S.draft.theme = b.dataset.theme; JC.applyTheme(S.draft.theme); renderSwatches();
+  });
+
+  function fillSettingsForm() {
+    const d = S.draft;
+    $("setLobbyMusic").value = d.lobbyMusic; $("setRaceMusic").value = d.raceMusic;
+    $("setMusicUrl").value = d.musicUrl; $("setTimer").value = String(d.timer);
+    $("setShowRank").checked = d.showRank; $("setPlayerMusic").checked = d.playerMusic;
+    $("urlRow").classList.toggle("hidden", d.lobbyMusic !== "url" && d.raceMusic !== "url");
+    renderSwatches();
+  }
+  function readSettingsForm() {
+    Object.assign(S.draft, {
+      lobbyMusic: $("setLobbyMusic").value, raceMusic: $("setRaceMusic").value,
+      musicUrl: $("setMusicUrl").value.trim(), timer: Number($("setTimer").value),
+      showRank: $("setShowRank").checked, playerMusic: $("setPlayerMusic").checked
+    });
+    S.draft = JC.normSettings(S.draft);
+    $("urlRow").classList.toggle("hidden", S.draft.lobbyMusic !== "url" && S.draft.raceMusic !== "url");
+  }
+  ["setLobbyMusic", "setRaceMusic", "setMusicUrl", "setTimer", "setShowRank", "setPlayerMusic"].forEach(id =>
+    $(id).addEventListener("change", () => { readSettingsForm(); adminMusic(true); }));
+
+  function syncSettingsFromRoom(force) {
+    if (!S.current) return;
+    const fromRoom = JC.normSettings(S.current.settings);
+    if (force || !S.dirtySettings) { S.draft = fromRoom; fillSettingsForm(); JC.applyTheme(fromRoom.theme); }
+  }
+  ["setLobbyMusic", "setRaceMusic", "setMusicUrl", "setTimer", "setShowRank", "setPlayerMusic"].forEach(id =>
+    $(id).addEventListener("input", () => { S.dirtySettings = true; }));
+  $("themeSwatches").addEventListener("click", () => { S.dirtySettings = true; });
+
+  $("saveSettingsBtn").addEventListener("click", async () => {
+    if (!S.current || !S.draft) return;
+    readSettingsForm();
+    $("saveSettingsBtn").disabled = true;
+    const { data, error } = await sb.from("jc_sessions").update({ settings: S.draft }).eq("id", S.current.id).select().single();
+    $("saveSettingsBtn").disabled = false;
+    if (error) return toast("Gagal menyimpan pengaturan", false);
+    S.current = data; S.dirtySettings = false;
+    toast("Pengaturan tersimpan dan langsung berlaku untuk peserta.");
+  });
+
+  /* ---------- MUSIC ON THIS SCREEN ---------- */
+  function adminMusic(fromForm) {
+    const label = $("nowPlaying");
+    if (!S.musicOn || !S.current) { JC.music.stop(); label.textContent = "Musik mati"; return; }
+    const d = S.draft || JC.normSettings(S.current.settings);
+    if (S.current.status === "ended") { label.textContent = "Room selesai"; return; }
+    const id = S.current.status === "live" ? d.raceMusic : d.lobbyMusic;
+    if (fromForm) JC.music.stop();
+    JC.music.play(id, d.musicUrl);
+    label.textContent = id === "none" ? "Musik mati untuk tahap ini" : `Sedang diputar: ${JC.TRACKS[id].name}`;
+  }
+  $("musicToggle").addEventListener("click", () => {
+    S.musicOn = !S.musicOn;
+    if (S.musicOn) JC.music.unlock();
+    $("musicToggle").textContent = S.musicOn ? "Hentikan musik di layar ini" : "Putar musik di layar ini";
+    adminMusic(true);
+  });
+  $("musicVol").addEventListener("input", e => JC.music.setVolume(e.target.value / 100));
+  JC.music.setVolume(0.6);
+
   /* ---------- RENDER ---------- */
   function renderHero() {
     const s = S.current;
@@ -349,14 +471,15 @@
     link.search = "?kode=" + s.code;
     $("joinLink").textContent = link.href;
     const pill = $("statusPill");
-    pill.textContent = s.status === "live" ? "SEDANG BERLANGSUNG" : s.status === "ended" ? "SESI DITUTUP" : "LOBBY • MENUNGGU";
-    pill.className = "px-3 py-1 rounded-full text-[11px] font-extrabold " + (s.status === "live" ? "bg-emerald-400 text-emerald-950 animate-pulse" : s.status === "ended" ? "bg-rose-400 text-rose-950" : "bg-amber-400 text-purple-950");
+    pill.textContent = s.status === "live" ? "Sedang berlangsung" : s.status === "ended" ? "Room ditutup" : "Menunggu peserta";
+    pill.className = "px-2.5 py-1 rounded-md text-xs font-semibold " + (s.status === "live" ? "bg-emerald-100 text-emerald-800" : s.status === "ended" ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-800");
     $("startBtn").disabled = s.status !== "lobby";
-    $("startBtn").textContent = s.status === "lobby" ? "▶ MULAI BALAPAN" : s.status === "live" ? "Balapan sedang berjalan" : "Sesi sudah selesai";
+    $("startBtn").textContent = s.status === "lobby" ? "Mulai balapan" : s.status === "live" ? "Balapan sedang berjalan" : "Room sudah selesai";
     $("endBtn").classList.toggle("hidden", s.status === "ended");
     $("lobbyBox").classList.toggle("hidden", s.status !== "lobby");
     $("podiumBox").classList.toggle("hidden", s.status !== "ended");
     if (s.status === "ended") renderPodium();
+    adminMusic();
   }
 
   function renderAll() {
@@ -366,9 +489,14 @@
     $("stDone").textContent = list.filter(p => p.status === "done").length;
     $("stTop").textContent = rp(list[0] ? list[0].omzet : 0);
 
-    $("lobbyChips").innerHTML = list.map(p =>
-      `<span class="px-3 py-1.5 rounded-full text-sm font-bold text-white" style="background:${colorFor(p.id)}">${esc(p.name)}</span>`
-    ).join("") || `<span class="text-sm text-slate-500">Menunggu peserta memasukkan kode…</span>`;
+    $("lobbyChips").innerHTML = list.map(p => {
+      const fresh = !S.seen.has(p.id); S.seen.add(p.id);
+      return `<div class="${fresh ? "char-pop " : ""}flex flex-col items-center text-center min-w-0">
+        <div class="char-bob" style="animation-delay:${(p.id.charCodeAt(0) % 8) * 0.15}s">${JC.charSVG(p.avatar, 72)}</div>
+        <div class="text-xs font-semibold text-zinc-900 truncate w-full">${esc(p.name)}</div>
+        <div class="text-[10px] text-zinc-500">${esc(JC.charOf(p.avatar).name)}</div>
+      </div>`;
+    }).join("") || `<span class="col-span-full text-sm text-zinc-500">Menunggu peserta memasukkan kode…</span>`;
 
     renderTrack(list);
     renderTable(list);
@@ -388,18 +516,18 @@
         lane.className = "lane grid grid-cols-[2.25rem_minmax(0,1fr)_5.5rem] sm:grid-cols-[2.25rem_9.5rem_1fr_6.5rem] gap-2 items-center";
         lane.style.top = (list.length * laneH()) + "px";
         lane.innerHTML = `
-          <span class="rank w-8 h-8 rounded-full font-black text-sm flex items-center justify-center"></span>
+          <span class="rank w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center"></span>
           <div class="min-w-0 sm:block">
-            <div class="nm text-sm font-extrabold truncate"></div>
-            <div class="ps text-[10px] text-purple-300 truncate"></div>
+            <div class="nm text-sm font-semibold truncate"></div>
+            <div class="ps text-[11px] text-violet-200 truncate"></div>
           </div>
           <div class="road relative h-11 rounded-xl overflow-hidden col-span-3 sm:col-span-1 row-start-2 sm:row-start-auto">
             <span class="stage-mark" style="left:25%"></span><span class="stage-mark" style="left:50%"></span>
             <span class="stage-mark" style="left:75%"></span><span class="stage-mark" style="left:93.75%"></span>
             <span class="finish absolute right-0 top-0 bottom-0 w-2"></span>
-            <span class="car">${carSVG(colorFor(p.id))}</span>
+            <span class="car"></span>
           </div>
-          <div class="om text-right text-sm font-black text-amber-300 whitespace-nowrap"></div>`;
+          <div class="om text-right text-sm font-semibold text-emerald-300 whitespace-nowrap tabular-nums"></div>`;
         track.appendChild(lane);
         S.lanes.set(p.id, lane);
         requestAnimationFrame(() => { lane.style.top = (i * laneH()) + "px"; });
@@ -407,15 +535,16 @@
       lane.style.top = (i * laneH()) + "px";
       const rk = lane.querySelector(".rank");
       rk.textContent = i + 1;
-      rk.className = "rank w-8 h-8 rounded-full font-black text-sm flex items-center justify-center " +
-        (i === 0 ? "bg-amber-400 text-purple-950" : i === 1 ? "bg-slate-300 text-slate-900" : i === 2 ? "bg-orange-300 text-orange-950" : "bg-purple-800 text-purple-100");
+      rk.className = "rank w-8 h-8 rounded-full font-bold text-sm flex items-center justify-center " +
+        (i === 0 ? "bg-amber-400 text-zinc-950" : i === 1 ? "bg-slate-300 text-slate-900" : i === 2 ? "bg-orange-300 text-orange-950" : "bg-zinc-700 text-zinc-100");
       lane.querySelector(".nm").textContent = p.name;
       lane.querySelector(".ps").textContent = posText(p) + (isIdle(p) ? " • tidak aktif" : "") + ` • combo x${p.max_combo}`;
       lane.querySelector(".om").textContent = rp(p.omzet);
       lane.classList.toggle("idle", isIdle(p));
       const car = lane.querySelector(".car");
+      if (car.dataset.avatar !== p.avatar) { car.dataset.avatar = p.avatar; car.innerHTML = JC.kartSVG(p.avatar, 66); }
       const pct = Math.max(0, Math.min(STEPS, p.progress)) / STEPS;
-      car.style.left = `calc(${(pct * 100).toFixed(2)}% * 0.9 + 28px)`;
+      car.style.left = `calc(${(pct * 100).toFixed(2)}% * 0.88 + 34px)`;
       const prev = S.lastProgress.get(p.id);
       if (prev !== undefined && prev !== p.progress) {
         car.classList.remove("moving"); void car.offsetWidth; car.classList.add("moving");
@@ -431,10 +560,10 @@
   function renderTable(list) {
     $("rankBody").innerHTML = list.map((p, i) => `
       <tr class="border-b border-slate-100 ${isIdle(p) ? "opacity-50" : ""}">
-        <td class="py-2.5 pr-2 font-black text-purple-900">${i + 1}</td>
-        <td class="py-2.5 pr-2 font-bold text-purple-950"><span class="inline-block w-2.5 h-2.5 rounded-full mr-1.5" style="background:${colorFor(p.id)}"></span>${esc(p.name)}</td>
+        <td class="py-2.5 pr-2 font-bold text-zinc-900">${i + 1}</td>
+        <td class="py-2.5 pr-2 font-bold text-zinc-950"><span class="inline-flex items-center gap-2">${JC.charSVG(p.avatar, 30)}${esc(p.name)}</span></td>
         <td class="py-2.5 pr-2 text-slate-600 whitespace-nowrap">${esc(posText(p))} <span class="text-slate-400">(${Math.round(p.progress / STEPS * 100)}%)</span></td>
-        <td class="py-2.5 pr-2 text-right font-black text-emerald-700 whitespace-nowrap">${rp(p.omzet)}</td>
+        <td class="py-2.5 pr-2 text-right font-bold text-emerald-700 whitespace-nowrap">${rp(p.omzet)}</td>
         <td class="py-2.5 pr-2 text-right">x${Number(p.max_combo) || 1}</td>
         <td class="py-2.5 pr-2 text-right">${Number(p.rep).toFixed(1)}</td>
         <td class="py-2.5 pr-2 text-right">${Number(p.badges) || 0}/4</td>
@@ -456,13 +585,14 @@
     const top = ranked().slice(0, 3);
     const order = [1, 0, 2]; // perak, emas, perunggu
     const heights = ["150px", "200px", "115px"];
-    const cls = ["bg-slate-300 text-slate-900", "bg-amber-400 text-purple-950", "bg-orange-300 text-orange-950"];
+    const cls = ["bg-slate-300 text-slate-900", "bg-amber-400 text-zinc-950", "bg-orange-300 text-orange-950"];
     $("podium").innerHTML = order.map((idx, col) => {
       const p = top[idx];
       return `<div class="text-center min-w-0">
-        <div class="text-sm font-extrabold text-purple-950 truncate">${p ? esc(p.name) : "-"}</div>
+        <div class="flex justify-center ${idx === 0 ? "char-bob" : ""}">${p ? JC.charSVG(p.avatar, idx === 0 ? 84 : 64) : ""}</div>
+        <div class="text-sm font-semibold text-zinc-950 truncate">${p ? esc(p.name) : "-"}</div>
         <div class="text-xs font-bold text-emerald-700 mb-2 whitespace-nowrap">${p ? rp(p.omzet) : ""}</div>
-        <div class="podium-step rounded-t-2xl ${cls[col]} flex items-start justify-center pt-3 font-black text-3xl" style="height:${heights[col]}">${idx + 1}</div>
+        <div class="podium-step rounded-t-2xl ${cls[col]} flex items-start justify-center pt-3 font-bold text-3xl" style="height:${heights[col]}">${idx + 1}</div>
       </div>`;
     }).join("");
   }

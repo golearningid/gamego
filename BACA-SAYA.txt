@@ -1,0 +1,4 @@
+Taruh file lagu .mp3 di folder ini (opsional).
+Contoh: musik/lagu-semangat.mp3
+Lalu di Panel Admin > Pengaturan room pilih "Lagu sendiri (URL mp3)" dan isi: musik/lagu-semangat.mp3
+Gunakan lagu bebas royalti / yang kamu punya izinnya.

@@ -164,3 +164,37 @@ end $$;
 --  2) Ganti email di bawah dengan email tadi, lalu jalankan baris ini:
 -- =====================================================================
 -- insert into public.jc_admins (email) values ('emailkamu@gmail.com');
+
+-- =====================================================================
+--  UPDATE v2 (Desember 2026): pengaturan room + karakter peserta
+--  (Sudah diterapkan di project gogame. Jalankan bagian ini hanya
+--   kalau memasang di project Supabase lain.)
+-- =====================================================================
+alter table public.jc_sessions
+  add column if not exists settings jsonb not null default '{}'::jsonb;
+alter table public.jc_sessions drop constraint if exists jc_sessions_settings_size;
+alter table public.jc_sessions add constraint jc_sessions_settings_size
+  check (jsonb_typeof(settings) = 'object' and pg_column_size(settings) < 4000);
+
+alter table public.jc_players
+  add column if not exists avatar text not null default 'peci';
+alter table public.jc_players drop constraint if exists jc_players_avatar_format;
+alter table public.jc_players add constraint jc_players_avatar_format
+  check (avatar ~ '^[a-z0-9-]{1,20}$');
+
+create or replace function public.jc_set_avatar(p_player uuid, p_token uuid, p_avatar text)
+returns void
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if not exists (select 1 from public.jc_player_secrets t where t.player_id = p_player and t.token = p_token) then
+    raise exception 'Akses ditolak';
+  end if;
+  if p_avatar !~ '^[a-z0-9-]{1,20}$' then
+    raise exception 'Karakter tidak valid';
+  end if;
+  update public.jc_players set avatar = p_avatar, updated_at = now() where id = p_player;
+end;
+$$;
+revoke all on function public.jc_set_avatar(uuid, uuid, text) from public;
+grant execute on function public.jc_set_avatar(uuid, uuid, text) to anon, authenticated;
